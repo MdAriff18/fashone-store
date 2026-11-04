@@ -7377,3 +7377,91 @@ body:has(.product-modal-backdrop) {
   color: #888 !important;
 }
 
+/* FASHONE — MOBILE HEADER & HERO REPAIR */
+@media (max-width: 650px) {
+  .header {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 16px 5% 14px !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+  }
+
+  .wordmark {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    width: auto !important;
+    margin: 0 !important;
+  }
+
+  .wordmark-image {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    display: block !important;
+    width: clamp(160px, 45vw, 220px) !important;
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  .header-actions {
+    margin-left: auto !important;
+    gap: 12px !important;
+  }
+
+  .main-nav {
+    order: 3 !important;
+    width: 100% !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-end !important;
+    gap: 8px 20px !important;
+    margin: 0 !important;
+  }
+
+  .main-nav a,
+  .icon-button,
+  .bag-button {
+    font-size: 9px !important;
+    letter-spacing: 0.5px !important;
+  }
+
+  .hero {
+    min-height: 680px !important;
+    height: 88svh !important;
+    max-height: 780px !important;
+    align-items: flex-end !important;
+  }
+
+  .hero-image {
+    object-position: center center !important;
+  }
+
+  .hero-copy {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 6% 100px !important;
+    transform: none !important;
+    text-align: right !important;
+  }
+
+  .hero .hero-copy h1 {
+    font-size: clamp(42px, 11vw, 62px) !important;
+    line-height: 0.98 !important;
+  }
+
+  .hero-description {
+    font-size: 11px !important;
+    line-height: 1.7 !important;
+  }
+}
