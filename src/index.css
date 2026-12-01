@@ -7126,45 +7126,30 @@ body:has(.product-modal-backdrop) {
   color: #000 !important;
 }
 
+/* FASHONE — STATIC HERO IMAGE */
 .hero-image {
-  transition: opacity 1.5s ease-in-out;
-  will-change: opacity;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+  transition: none !important;
 }
 
-/* Premium cinematic hero image animation */
 .hero-image-animated {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   overflow: hidden;
-  animation: heroFadeIn 1.8s ease-in-out both;
+  animation: none !important;
 }
 
 .hero-image-animated .hero-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  animation: heroSlowZoom 5.5s ease-out both;
-  will-change: transform, opacity;
-}
-
-@keyframes heroFadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes heroSlowZoom {
-  from {
-    transform: scale(1.08);
-  }
-  to {
-    transform: scale(1);
-  }
+  animation: none !important;
+  transform: none !important;
+  opacity: 1 !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -7774,15 +7759,11 @@ body:has(.product-modal-backdrop) {
     display: flex !important;
     flex-direction: row !important;
     width: 100% !important;
-    height: 45dvh !important;
-    min-height: 280px !important;
-    flex: 0 0 auto !important;
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-    scroll-snap-type: x mandatory !important;
-    -webkit-overflow-scrolling: touch !important;
+    height: 55dvh !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
   }
-
+  
   .product-modal-image-wrap img {
     flex: 0 0 100% !important;
     width: 100% !important;
@@ -8460,9 +8441,290 @@ body:has(.product-modal-backdrop) {
   }
 }
 
-/* MOBILE — KEEP EXISTING NAVIGATION */
+
+/* FASHONE — MOBILE PRODUCT GALLERY FINAL FIX */
+@media (max-width: 700px) {
+
+  /* Gallery — horizontal swipe */
+  .product-modal-image-wrap {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: row !important;
+    width: 100vw !important;
+    height: 55dvh !important;
+    min-height: 350px !important;
+    margin: 0 0 0 calc(50% - 50vw) !important;
+    padding: 0 !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+    background: #fff !important;
+  }
+
+  /* ONLY actual product images */
+  .product-modal-image-wrap > img {
+    display: block !important;
+    flex: 0 0 100vw !important;
+    width: 100vw !important;
+    max-width: none !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    border-radius: 0 !important;
+    scroll-snap-align: start !important;
+  }
+
+  /* FASHONE logo — small overlay, NOT a gallery slide */
+  .product-modal-image-wrap .product-gallery-brand {
+    position: absolute !important;
+    top: 14px !important;
+    left: 12px !important;
+    z-index: 100 !important;
+    display: block !important;
+    width: 32px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    pointer-events: none !important;
+    background: transparent !important;
+  }
+
+  /* Logo image — small size only */
+  .product-modal-image-wrap .product-gallery-brand img {
+    display: block !important;
+    width: 32px !important;
+    max-width: 32px !important;
+    height: auto !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
+@media (max-width: 700px) {
+
+  .product-modal-image-wrap {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    align-items: flex-start !important;
+  }
+
+  .product-modal-image-wrap .product-gallery-brand {
+    position: absolute !important;
+    top: 10px !important;
+    left: 12px !important;
+    height: auto !important;
+    margin: 0 !important;
+  }
+
+  .product-modal-image-wrap > img {
+    align-self: flex-start !important;
+    margin-top: 0 !important;
+  }
+}
+/* FASHONE — HIDE DESKTOP NAV ICONS ON MOBILE */
 @media (max-width: 700px) {
   .product-modal-top-actions {
     display: none !important;
+  }
+}
+
+/* FASHONE — MOBILE SCREEN FIXED LOGO */
+@media (max-width: 700px) {
+  .product-modal-image-wrap .product-gallery-brand {
+    position: fixed !important;
+    top: 18px !important;
+    left: 12px !important;
+    z-index: 99999 !important;
+    width: 32px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    pointer-events: none !important;
+  }
+
+  .product-modal-image-wrap .product-gallery-brand img {
+    display: block !important;
+    width: 32px !important;
+    max-width: 32px !important;
+    height: auto !important;
+  }
+}
+
+
+/* FASHONE — MOBILE PRODUCT TOP NAVIGATION */
+@media (max-width: 700px) {
+
+  /* Show existing Home, Search, Menu and X */
+  .product-modal-top-actions {
+    position: fixed !important;
+    top: 12px !important;
+    right: 10px !important;
+    left: auto !important;
+    z-index: 12000 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+    width: auto !important;
+  }
+
+  /* Home, Search and Menu icons */
+  .product-modal-top-actions > button,
+  .product-modal-menu summary {
+    width: 32px !important;
+    height: 36px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    color: #111 !important;
+  }
+
+  .product-modal-top-actions svg {
+    width: 18px !important;
+    height: 18px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.6 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+  }
+
+  /* X close button */
+  .product-modal-top-actions .product-modal-close {
+    position: static !important;
+    width: 34px !important;
+    height: 34px !important;
+    border: 1px solid #dedede !important;
+    border-radius: 50% !important;
+    font-size: 23px !important;
+    line-height: 1 !important;
+  }
+
+  /* Menu dropdown */
+  .product-modal-menu {
+    position: relative !important;
+  }
+
+  .product-modal-menu summary {
+    list-style: none !important;
+  }
+
+  .product-modal-menu summary::-webkit-details-marker {
+    display: none !important;
+  }
+
+  .product-modal-menu-panel {
+    position: absolute !important;
+    top: 40px !important;
+    right: 0 !important;
+    width: 180px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    background: #fff !important;
+    border: 1px solid #e8e8e8 !important;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.09) !important;
+  }
+
+  .product-modal-menu-panel a {
+    padding: 12px 14px !important;
+    color: #111 !important;
+    text-decoration: none !important;
+    font-size: 11px !important;
+    letter-spacing: 1px !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .product-modal-top-actions {
+    align-items: center !important;
+  }
+
+  .product-modal-top-actions .product-modal-close {
+    transform: translateY(-20px) !important;
+  }
+}
+
+
+/* FASHONE — MOBILE PRODUCT PAGE FINAL ADJUSTMENTS */
+@media (max-width: 700px) {
+
+  /* Remove X button only on mobile */
+  .product-modal-top-actions .product-modal-close {
+    display: none !important;
+  }
+
+  /* Increase product image height consistently */
+  .product-modal-image-wrap {
+    height: 65dvh !important;
+    min-height: 420px !important;
+    max-height: 65dvh !important;
+  }
+
+  .product-modal-image-wrap > img {
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+}
+
+/* MOBILE — NAV ICONS SCROLL WITH PRODUCT PAGE */
+@media (max-width: 700px) {
+  .product-modal-top-actions {
+    position: absolute !important;
+    top: 12px !important;
+    right: 10px !important;
+    left: auto !important;
+  }
+}
+
+
+/* FASHONE — MOBILE PREMIUM PRODUCT GALLERY */
+@media (max-width: 700px) {
+
+  .product-modal-image-wrap {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+
+    width: 100vw !important;
+    height: 70dvh !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    padding: 2px 6px 6px !important;
+    box-sizing: border-box !important;
+
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory !important;
+    scroll-padding-left: 6px !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  .product-modal-image-wrap > img {
+    display: block !important;
+
+    flex: 0 0 calc(100vw - 12px) !important;
+    width: calc(100vw - 12px) !important;
+    max-width: calc(100vw - 12px) !important;
+
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    object-fit: cover !important;
+    object-position: center !important;
+    border-radius: 6px !important;
+
+    box-sizing: border-box !important;
+    scroll-snap-align: start !important;
   }
 }

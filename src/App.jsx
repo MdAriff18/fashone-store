@@ -558,23 +558,6 @@ function BrandIntro() {
 function StoreApp() {
   const [products, setProducts] = useState(fallbackProducts);
   const [showIntro, setShowIntro] = useState(true);
-  const heroImages = [
-  "/images/hero1.jpeg",
-  "/images/hero2.jpeg",
-  "/images/hero3.jpeg",
-  "/images/hero4.jpeg",
-  "/images/hero.png",
-  ];
-
-  const [heroIndex, setHeroIndex] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setHeroIndex((prevIndex) => (prevIndex + 1) % heroImages.length);
-    }, 5000);
-
-    return () => clearInterval(interval);
-  }, []);
   const [category, setCategory] = useState("All");
   const [search, setSearch] = useState("");
   const [cart, setCart] = useState(readSavedCart);
@@ -1039,7 +1022,7 @@ function StoreApp() {
 
         <main>
           <section className="hero" id="home">
-            <div className="hero-image-animated" key={heroIndex}>
+            <div className="hero-image-animated">
               <picture>
                 <source
                   media="(max-width: 700px)"
@@ -1047,7 +1030,7 @@ function StoreApp() {
                 />
                 <img
                   className="hero-image"
-                  src={heroImages[heroIndex]}
+                  src="/images/hero-image.png"
                   alt="FASHONE premium men's fashion"
                 />
               </picture>
