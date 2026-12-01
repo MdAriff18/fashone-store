@@ -7754,3 +7754,715 @@ body:has(.product-modal-backdrop) {
     color: #ffffff !important;
   }
 }
+
+/* FASHONE — MOBILE PRODUCT PAGE FIX */
+@media (max-width: 700px) {
+  .product-modal {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+
+  /* Product images — swipe left/right */
+  .product-modal-image-wrap {
+    order: 1 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    width: 100% !important;
+    height: 45dvh !important;
+    min-height: 280px !important;
+    flex: 0 0 auto !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  .product-modal-image-wrap img {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    object-fit: contain !important;
+    scroll-snap-align: start !important;
+    margin: 0 !important;
+  }
+
+  /* Product name, price, description */
+  .product-modal-info {
+    order: 2 !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* Size and colour options */
+  .product-modal-options {
+    order: 3 !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .options-panel-arrow {
+    display: none !important;
+  }
+}
+
+/* MOBILE — FULL WIDTH PRODUCT IMAGE */
+@media (max-width: 700px) {
+  .product-modal-image-wrap {
+    width: 100vw !important;
+    max-width: none !important;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: 0 !important;
+    padding: 0 !important;
+    height: 55dvh !important;
+    min-height: 350px !important;
+    overflow-x: auto !important;
+  }
+
+  .product-modal-image-wrap img {
+    flex: 0 0 100vw !important;
+    width: 100vw !important;
+    max-width: none !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+  }
+}
+
+/* FASHONE — MOBILE PRODUCT PAGE EDITORIAL LAYOUT */
+.related-products-mobile {
+  display: none;
+}
+
+@media (max-width: 700px) {
+
+  /* Remove THE FASHONE EDIT */
+  .product-modal-options .modal-brand-heading {
+    display: none !important;
+  }
+
+  /* Hide old related products location on mobile */
+  .product-modal-info > .related-products {
+    display: none !important;
+  }
+
+  /* Show related products after PRODUCT CARE */
+  .product-modal-options .related-products-mobile {
+    display: block !important;
+    width: 100% !important;
+    margin: 26px 0 10px !important;
+    padding: 25px 0 !important;
+    border-top: 1px solid #222 !important;
+    border-bottom: 1px solid #ddd !important;
+    text-align: left !important;
+  }
+
+  /* Unique mobile options styling */
+  .product-modal-options {
+    padding: 22px 18px 30px !important;
+    background: #fff !important;
+    text-align: left !important;
+    gap: 0 !important;
+  }
+
+  .product-modal-options > .modal-panel-section {
+    width: 100% !important;
+    margin: 0 0 14px !important;
+    padding: 20px 16px !important;
+    background: #f7f7f5 !important;
+    border: 1px solid #e8e8e5 !important;
+    border-radius: 3px !important;
+    text-align: left !important;
+  }
+
+  .product-modal-options .modal-panel-label {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    text-align: left !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1.5px !important;
+  }
+
+  .product-modal-options .modal-size-note {
+    text-align: left !important;
+  }
+
+  .product-modal-options .modal-selected-colour {
+    text-align: left !important;
+  }
+
+  .product-modal-options .product-highlights-list {
+    text-align: left !important;
+  }
+
+  /* Related products — horizontal editorial cards */
+  .related-products-mobile .related-products-heading h3 {
+    font-size: 21px !important;
+    letter-spacing: 1.5px !important;
+  }
+
+  .related-products-mobile .related-products-grid {
+    display: flex !important;
+    overflow-x: auto !important;
+    gap: 14px !important;
+    padding-bottom: 12px !important;
+    scroll-snap-type: x mandatory !important;
+  }
+
+  .related-products-mobile .related-product-card {
+    flex: 0 0 68% !important;
+    scroll-snap-align: start !important;
+    text-align: left !important;
+  }
+
+  .related-products-mobile .related-product-card img {
+    width: 100% !important;
+    aspect-ratio: 3 / 4 !important;
+    object-fit: cover !important;
+  }
+
+  /* FASHONE signature at the very bottom */
+  .product-modal-options .modal-signature-footer {
+    width: 100% !important;
+    margin: 24px 0 0 !important;
+    padding: 24px 0 10px !important;
+    border-top: 1px solid #ddd !important;
+  }
+}
+
+/* MOBILE — MOVE STYLING TIP BELOW BUY BUTTONS */
+.product-styling-tip-mobile {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .modal-product-description > .product-styling-tip {
+    display: none !important;
+  }
+
+  .product-styling-tip-mobile {
+    display: block !important;
+    width: 100% !important;
+    margin: 22px 0 !important;
+    padding: 22px 18px !important;
+    background: #f5f5f2 !important;
+    border-left: 3px solid #111 !important;
+    box-sizing: border-box !important;
+  }
+
+  .product-styling-tip-mobile .product-styling-label {
+    display: block !important;
+    margin-bottom: 12px !important;
+    color: #111 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 2px !important;
+  }
+
+  .product-styling-tip-mobile p {
+    margin: 0 !important;
+    color: #555 !important;
+    font-size: 15px !important;
+    line-height: 1.8 !important;
+  }
+}
+
+/* MOBILE — SIZE & COLOUR BELOW DESCRIPTION */
+.mobile-product-choices {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .mobile-product-choices {
+    display: block !important;
+    width: 100%;
+    margin: 22px 0;
+  }
+
+  .mobile-product-choices .modal-panel-section {
+    padding: 20px 16px !important;
+    margin-bottom: 14px !important;
+    background: #f7f7f5 !important;
+    border: 1px solid #e8e8e5 !important;
+  }
+
+  /* Hide old size and colour sections */
+  .product-modal-options .modal-panel-size-section,
+  .product-modal-options .modal-panel-colour-section {
+    display: none !important;
+  }
+
+  /* Remove duplicate colour line below product name */
+  .product-modal-info .modal-product-color {
+    display: none !important;
+  }
+}
+
+/* MOBILE — REMOVE DUPLICATE COLOUR NAME */
+@media (max-width: 700px) {
+  .mobile-product-choices .modal-selected-colour {
+    display: none !important;
+  }
+}
+
+/* DESKTOP ONLY — Remove duplicate colour name */
+@media (min-width: 701px) {
+  .product-modal-options .modal-selected-colour {
+    display: none !important;
+  }
+}
+
+/* DESKTOP ONLY — Rounded product image corners */
+@media (min-width: 701px) {
+  .product-modal-image-wrap img {
+    border-radius: 12px !important;
+  }
+}
+
+/* DESKTOP ONLY — Small gap between product images */
+@media (min-width: 701px) {
+  .product-modal-image-wrap img + img {
+    margin-top: 8px !important;
+  }
+}
+
+
+/* FASHONE — DESKTOP TWO COLUMN PRODUCT LAYOUT */
+@media (min-width: 701px) {
+
+  /* Image 40% + Product details 60% */
+  .product-modal {
+    grid-template-columns: 40% minmax(0, 60%) !important;
+  }
+
+  /* Remove old middle column */
+  .product-modal-options {
+    display: none !important;
+  }
+
+  /* Hide mobile-only choices */
+  .mobile-product-choices,
+  .product-styling-tip-mobile {
+    display: none !important;
+  }
+
+  /* Hide old styling tip inside description */
+  .product-modal-info > .modal-product-description .product-styling-tip {
+    display: none !important;
+  }
+
+  /* Desktop sections */
+  .desktop-product-choices,
+  .desktop-product-styling,
+  .desktop-product-extra,
+  .desktop-modal-signature {
+    display: block !important;
+  }
+
+  .desktop-product-choices {
+    margin-top: 28px;
+  }
+
+  .desktop-product-choices .modal-panel-section {
+    margin-bottom: 24px;
+  }
+
+  .desktop-product-styling {
+    margin: 22px 0;
+  }
+
+  .desktop-product-extra {
+    margin-top: 32px;
+  }
+
+  .desktop-product-extra .modal-panel-section {
+    margin-bottom: 26px;
+  }
+
+  .desktop-modal-signature {
+    margin-top: 40px;
+    padding: 28px 0;
+    text-align: center;
+    border-top: 1px solid #e5e5e5;
+  }
+
+  .desktop-modal-signature .modal-signature-logo {
+    max-width: 150px;
+    height: auto;
+  }
+
+  .desktop-modal-signature p {
+    margin-top: 12px;
+    font-size: 11px;
+    letter-spacing: 3px;
+  }
+
+  /* Keep mobile related section hidden on desktop */
+  .related-products-mobile {
+    display: none !important;
+  }
+}
+
+/* Hide new desktop-only sections on mobile */
+@media (max-width: 700px) {
+  .desktop-product-choices,
+  .desktop-product-styling,
+  .desktop-product-extra,
+  .desktop-modal-signature {
+    display: none !important;
+  }
+}
+
+
+/* FASHONE — REMOVE EMPTY MIDDLE COLUMN */
+@media (min-width: 701px) {
+
+  .product-modal {
+    display: grid !important;
+    grid-template-columns: minmax(0, 40%) minmax(0, 60%) !important;
+    column-gap: 0 !important;
+  }
+
+  /* LEFT — IMAGE GALLERY */
+  .product-modal-image-wrap {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+  }
+
+  /* HIDE OLD MIDDLE COLUMN */
+  .product-modal-options {
+    display: none !important;
+  }
+
+  /* RIGHT — EXPAND PRODUCT DETAILS INTO 60% */
+  .product-modal-info {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+
+  /* REMOVE PANEL ARROWS */
+  .options-panel-arrow,
+  .options-arrow-left,
+  .options-arrow-right,
+  .reopen-from-image,
+  .reopen-from-details {
+    display: none !important;
+  }
+}
+
+
+/* FASHONE — FINAL DESKTOP 40/60 PRODUCT MODAL FIX */
+@media (min-width: 701px) {
+
+  .product-modal,
+  .product-modal.options-open,
+  .product-modal.options-hidden-image,
+  .product-modal.options-hidden-details {
+    display: grid !important;
+    grid-template-columns: minmax(0, 40%) minmax(0, 60%) !important;
+    column-gap: 0 !important;
+  }
+
+  .product-modal-image-wrap {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .product-modal-options {
+    display: none !important;
+  }
+
+  .product-modal-info {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Remove all panel arrows */
+  .product-modal .options-panel-arrow {
+    display: none !important;
+  }
+}
+
+
+/* FASHONE — DESKTOP PREMIUM REFINEMENTS */
+@media (min-width: 701px) {
+
+  /* 1. Product title — elegant size */
+  .product-modal-info h2 {
+    font-size: 36px !important;
+    line-height: 1.12 !important;
+    letter-spacing: -0.5px !important;
+    max-width: 100% !important;
+  }
+
+  /* 2. Reduce vertical spacing */
+  .desktop-product-choices {
+    margin-top: 20px !important;
+  }
+
+  .desktop-product-choices .modal-panel-section {
+    margin-bottom: 16px !important;
+  }
+
+  .desktop-product-extra {
+    margin-top: 24px !important;
+  }
+
+  .desktop-product-extra .modal-panel-section {
+    margin-bottom: 20px !important;
+  }
+
+  /* 3. Compact colour selector */
+  .desktop-product-choices .modal-colour-options {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+  }
+
+  .desktop-product-choices .modal-colour-chip {
+    width: fit-content !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 9px 14px !important;
+    border-radius: 4px !important;
+  }
+
+  /* 4. Styling box — cleaner spacing */
+  .desktop-product-styling {
+    margin: 18px 0 !important;
+  }
+
+  .desktop-product-styling .product-styling-tip {
+    padding: 16px 18px !important;
+  }
+
+  .desktop-product-styling .product-styling-tip p {
+    margin-bottom: 0 !important;
+    line-height: 1.6 !important;
+  }
+}
+
+/* DESKTOP ONLY — RELATED PRODUCT IMAGE ROUNDED EDGES */
+@media (min-width: 701px) {
+  .related-products .related-product-card img {
+    border-radius: 10px !important;
+  }
+}
+
+
+/* FASHONE — DESKTOP DELIVERY PINCODE */
+@media (min-width: 701px) {
+
+  .desktop-delivery-check {
+    display: block;
+    margin: 22px 0 30px;
+    padding: 20px;
+    background: #f7f7f5;
+    border: 1px solid #e8e8e5;
+  }
+
+  .delivery-heading span {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+  }
+
+  .delivery-heading p {
+    font-size: 12px;
+    color: #777;
+    margin: 7px 0 15px;
+  }
+
+  .delivery-input-row {
+    display: flex;
+    width: 100%;
+    border: 1px solid #d8d8d8;
+    background: #fff;
+  }
+
+  .delivery-input-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: none;
+    outline: none;
+    font-size: 13px;
+    background: transparent;
+  }
+
+  .delivery-input-row button {
+    padding: 0 20px;
+    border: none;
+    background: #000;
+    color: #fff;
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+  }
+
+  .delivery-result {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #333;
+  }
+
+  .delivery-disclaimer {
+    margin-top: 10px;
+    font-size: 10px;
+    color: #888;
+  }
+}
+
+/* Hide desktop delivery section on mobile */
+@media (max-width: 700px) {
+  .desktop-delivery-check {
+    display: none !important;
+  }
+}
+
+
+/* FASHONE — STICKY LOGO INSIDE PRODUCT GALLERY */
+@media (min-width: 701px) {
+  .product-modal-image-wrap {
+    position: relative !important;
+  }
+
+  .product-modal-image-wrap .product-gallery-brand {
+    position: sticky !important;
+    top: 16px !important;
+    left: 16px !important;
+    z-index: 100 !important;
+    width: 42px !important;
+    height: 0 !important;
+    margin-bottom: 0 !important;
+    overflow: visible !important;
+    pointer-events: none !important;
+  }
+
+  .product-modal-image-wrap .product-gallery-brand img {
+    width: 42px !important;
+    height: auto !important;
+    max-width: 42px !important;
+    object-fit: contain !important;
+  }
+}
+
+
+/* FASHONE — DESKTOP PRODUCT MODAL TOP NAV */
+@media (min-width: 701px) {
+
+  .product-modal-top-actions {
+    position: absolute !important;
+    top: 14px !important;
+    right: 18px !important;
+    z-index: 12000 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 16px !important;
+  }
+
+  .product-modal-top-actions > button,
+  .product-modal-menu summary {
+    width: 36px !important;
+    height: 36px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    color: #111 !important;
+    cursor: pointer !important;
+  }
+
+  .product-modal-top-actions svg {
+    width: 19px !important;
+    height: 19px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.5 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+  }
+
+  .product-modal-top-actions > button:hover,
+  .product-modal-menu summary:hover {
+    opacity: 0.55;
+  }
+
+  .product-modal-top-actions .product-modal-close {
+    position: static !important;
+    width: 42px !important;
+    height: 42px !important;
+    border: 1px solid #dedede !important;
+    border-radius: 50% !important;
+    font-size: 25px !important;
+    line-height: 1 !important;
+  }
+
+  .product-modal-menu {
+    position: relative !important;
+  }
+
+  .product-modal-menu summary {
+    list-style: none;
+  }
+
+  .product-modal-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .product-modal-menu-panel {
+    position: absolute !important;
+    top: 44px !important;
+    right: 0 !important;
+    width: 190px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 10px 0 !important;
+    background: #fff !important;
+    border: 1px solid #e8e8e8 !important;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.09) !important;
+  }
+
+  .product-modal-menu-panel a {
+    padding: 12px 16px !important;
+    color: #111 !important;
+    text-decoration: none !important;
+    font-size: 11px !important;
+    letter-spacing: 1px !important;
+  }
+
+  .product-modal-menu-panel a:hover {
+    background: #f5f5f5 !important;
+  }
+}
+
+/* MOBILE — KEEP EXISTING NAVIGATION */
+@media (max-width: 700px) {
+  .product-modal-top-actions {
+    display: none !important;
+  }
+}

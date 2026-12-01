@@ -587,6 +587,8 @@ function StoreApp() {
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [placingOrder, setPlacingOrder] = useState(false);
   const [orderSuccess, setOrderSuccess] = useState(null);
+  const [deliveryPincode, setDeliveryPincode] = useState("");
+  const [deliveryMessage, setDeliveryMessage] = useState("");
 
   const [customer, setCustomer] = useState({
     customer_name: "",
@@ -751,16 +753,56 @@ function StoreApp() {
     0
   );
 
+  useEffect(() => {
+    function handleBrowserBack() {
+      if (selectedProduct) {
+        setSelectedProduct(null);
+        setSizeChartOpen(false);
+      }
+    }
+
+    window.addEventListener("popstate", handleBrowserBack);
+
+    return () => {
+      window.removeEventListener("popstate", handleBrowserBack);
+    };
+  }, [selectedProduct]);
+
   function openProduct(product) {
+    // Product details first time open chestunnappudu browser history lo entry add chestham
+    if (!selectedProduct) {
+      window.history.pushState(
+        { ...window.history.state, fashoneProductModal: true },
+        ""
+      );
+    }
+
     setSelectedProduct(product);
     setSelectedSize("M");
     setSizeChartOpen(false);
     setNotice("");
+
+    requestAnimationFrame(() => {
+      const modal = document.querySelector(".product-modal");
+      const gallery = document.querySelector(".product-modal-image-wrap");
+
+      if (modal) {
+        modal.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      }
+
+      if (gallery) {
+        gallery.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      }
+    });
   }
 
   function closeProduct() {
-    setSelectedProduct(null);
-    setSizeChartOpen(false);
+    if (window.history.state?.fashoneProductModal) {
+      window.history.back();
+    } else {
+      setSelectedProduct(null);
+      setSizeChartOpen(false);
+    }
   }
 
   async function placeOrder(event) {
@@ -1463,13 +1505,85 @@ function StoreApp() {
               aria-label={`${selectedProduct.name} details`}
               onClick={(event) => event.stopPropagation()}
             >
+
+            {/* DESKTOP PRODUCT MODAL NAVIGATION */}
+            <div className="product-modal-top-actions">
+
+              {/* HOME */}
               <button
+                type="button"
+                aria-label="Home"
+                title="Home"
+                onClick={() => {
+                  closeProduct();
+                  document.getElementById("home")?.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start",
+                  });
+                }}
+              >
+                <svg viewBox="0 0 24 24">
+                  <path d="m3 10 9-7 9 7" />
+                  <path d="M5 9v12h14V9" />
+                  <path d="M9 21v-7h6v7" />
+                </svg>
+              </button>
+
+              {/* SEARCH */}
+              <button
+                type="button"
+                aria-label="Search"
+                title="Search"
+                onClick={() => {
+                  closeProduct();
+
+                  requestAnimationFrame(() => {
+                    document.getElementById("collection")?.scrollIntoView({
+                      behavior: "smooth",
+                      block: "start",
+                    });
+
+                    document.getElementById("product-search")?.focus();
+                  });
+                }}
+              >
+                <svg viewBox="0 0 24 24">
+                  <circle cx="10.8" cy="10.8" r="6.8" />
+                  <path d="m16 16 5 5" />
+                </svg>
+              </button>
+
+              {/* MENU */}
+              <details className="product-modal-menu">
+                <summary aria-label="Menu" title="Menu">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M3 6h18M3 12h18M3 18h18" />
+                  </svg>
+                </summary>
+
+                <div className="product-modal-menu-panel">
+                  <a href="#collection" onClick={closeProduct}>SHOP MEN</a>
+                  <a href="#story" onClick={closeProduct}>OUR STORY</a>
+                  <a href="/orders" onClick={closeProduct}>ORDERS</a>
+                  <a href="/about" onClick={closeProduct}>ABOUT US</a>
+                  <a href="/contact" onClick={closeProduct}>CONTACT</a>
+                  <a href="/track-order" onClick={closeProduct}>HELP / TRACK ORDER</a>
+                </div>
+              </details>
+
+              {/* CLOSE */}
+              <button
+                type="button"
                 className="product-modal-close"
                 onClick={closeProduct}
                 aria-label="Close product details"
+                title="Close"
               >
                 ×
               </button>
+
+            </div>
+
 
               {/* EXISTING PANEL ARROWS */}
               {optionsPanelMode === "open" ? (
@@ -1511,7 +1625,18 @@ function StoreApp() {
               )}
 
               {/* LEFT 40% — PRODUCT IMAGE GALLERY */}
+
               <div className="product-modal-image-wrap">
+
+                {/* FASHONE LOGO — TOP LEFT */}
+                <div className="product-gallery-brand">
+                  <img
+                    src="/images/fashone-logo.png"
+                    alt="FASHONE"
+                  />
+                </div>
+
+                {/* PRODUCT IMAGES */}
                 {(selectedProduct.images?.length > 0
                   ? selectedProduct.images
                   : [selectedProduct.image]
@@ -1523,7 +1648,9 @@ function StoreApp() {
                     loading={index === 0 ? "eager" : "lazy"}
                   />
                 ))}
+
               </div>
+
 
               {/* MIDDLE 20% — SIZES, COLOURS AND HIGHLIGHTS */}
               <div className="product-modal-options">
@@ -1570,7 +1697,7 @@ function StoreApp() {
                 </div>
 
                 {/* COLOUR SELECTION — SECOND */}
-                <div className="modal-panel-section">
+                <div className="modal-panel-section modal-panel-colour-section">
                   <div className="modal-panel-label">
                     <span>02 / COLOUR</span>
                     <span className="modal-panel-line" />
@@ -1658,6 +1785,43 @@ function StoreApp() {
                   </ul>
                 </div>
 
+                {/* MOBILE — YOU MAY ALSO LIKE */}
+                <section className="related-products-mobile">
+                  <div className="related-products-heading">
+                    <p className="eyebrow">FASHONE / DISCOVER MORE</p>
+                    <h3>YOU MAY ALSO LIKE</h3>
+                  </div>
+
+                  <div className="related-products-grid">
+                    {products
+                      .filter(
+                        (product) =>
+                          Number(product.id) !== Number(selectedProduct.id)
+                      )
+                      .slice(0, 4)
+                      .map((product) => (
+                        <button
+                          type="button"
+                          className="related-product-card"
+                          key={product.id}
+                          onClick={() => openProduct(product)}
+                        >
+                          <img
+                            src={product.image}
+                            alt={product.name}
+                            loading="lazy"
+                          />
+                          <span className="related-product-name">
+                            {product.name}
+                          </span>
+                          <span className="related-product-price">
+                            {money(product.price)}
+                          </span>
+                        </button>
+                      ))}
+                  </div>
+                </section>
+
                 <div className="modal-signature-footer">
                   <img
                     src="/images/fashone-signature.png"
@@ -1713,6 +1877,163 @@ function StoreApp() {
                         ?.styling ||
                         "Pair it with your favourite wardrobe essentials to create your own look."}
                     </p>
+                  </div>
+                </div>
+                {/* DESKTOP — SIZE AND COLOUR */}
+                <div className="desktop-product-choices">
+
+                  {/* 01 / YOUR FIT */}
+                  <div className="modal-panel-section modal-panel-size-section">
+                    <div className="modal-panel-label">
+                      <span>01 / YOUR FIT</span>
+
+                      <button
+                        type="button"
+                        className="size-chart-link"
+                        onClick={() => setSizeChartOpen(true)}
+                      >
+                        SIZE GUIDE ↗
+                      </button>
+                    </div>
+
+                    <div className="size-options">
+                      {["S", "M", "L", "XL"].map((size) => (
+                        <button
+                          key={size}
+                          type="button"
+                          className={selectedSize === size ? "size-option selected" : "size-option"}
+                          onClick={() => setSelectedSize(size)}
+                          aria-pressed={selectedSize === size}
+                        >
+                          {size}
+                        </button>
+                      ))}
+                    </div>
+
+                    <p className="modal-size-note">
+                      Select your preferred size.
+                    </p>
+                  </div>
+
+                  {/* 02 / COLOUR */}
+                  <div className="modal-panel-section modal-panel-colour-section">
+                    <div className="modal-panel-label">
+                      <span>02 / COLOUR</span>
+                      <span className="modal-panel-line" />
+                    </div>
+
+                    <div
+                      className="modal-colour-options"
+                      aria-label="Available colours"
+                    >
+                      {colourVariants.map((variant) => (
+                        <button
+                          key={`${variant.id}-${variant.color}`}
+                          type="button"
+                          className={`modal-colour-chip ${
+                            Number(variant.id) === Number(selectedProduct.id)
+                              ? "selected"
+                              : ""
+                          }`}
+                          onClick={() => setSelectedProduct(variant)}
+                          aria-pressed={Number(variant.id) === Number(selectedProduct.id)}
+                          title={variant.color}
+                        >
+                          <span
+                            className="modal-colour-dot"
+                            aria-hidden="true"
+                            style={{
+                              backgroundColor:
+                                colourValues[
+                                  String(variant.color || "").trim().toLowerCase()
+                                ] || "#d8d8d8",
+                            }}
+                          />
+                          <span>{variant.color}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* DESKTOP — STYLE IT YOUR WAY */}
+                <div className="desktop-product-styling">
+                  <div className="product-styling-tip">
+                    <span className="product-styling-label">
+                      STYLE IT YOUR WAY
+                    </span>
+
+                    <p>
+                      {productDescriptions[Number(selectedProduct.id)]?.styling ||
+                        "Pair it with your favourite wardrobe essentials to create your own look."}
+                    </p>
+                  </div>
+                </div>
+                {/* MOBILE — SIZE AND COLOUR BELOW DESCRIPTION */}
+                <div className="mobile-product-choices">
+
+                  <div className="modal-panel-section modal-panel-size-section">
+                    <div className="modal-panel-label">
+                      <span>01 / YOUR FIT</span>
+                      <button
+                        type="button"
+                        className="size-chart-link"
+                        onClick={() => setSizeChartOpen(true)}
+                      >
+                        SIZE GUIDE ↗
+                      </button>
+                    </div>
+
+                    <div className="size-options">
+                      {["S", "M", "L", "XL"].map((size) => (
+                        <button
+                          key={size}
+                          type="button"
+                          className={selectedSize === size ? "size-option selected" : "size-option"}
+                          onClick={() => setSelectedSize(size)}
+                          aria-pressed={selectedSize === size}
+                        >
+                          {size}
+                        </button>
+                      ))}
+                    </div>
+
+                    <p className="modal-size-note">Select your preferred size.</p>
+                  </div>
+
+                  <div className="modal-panel-section">
+                    <div className="modal-panel-label">
+                      <span>02 / COLOUR</span>
+                    </div>
+
+                    <p className="modal-selected-colour">
+                      {selectedProduct.color}
+                    </p>
+
+                    <div className="modal-colour-options" aria-label="Available colours">
+                      {colourVariants.map((variant) => (
+                        <button
+                          key={`${variant.id}-${variant.color}`}
+                          type="button"
+                          className={`modal-colour-chip ${
+                            Number(variant.id) === Number(selectedProduct.id) ? "selected" : ""
+                          }`}
+                          onClick={() => setSelectedProduct(variant)}
+                          aria-pressed={Number(variant.id) === Number(selectedProduct.id)}
+                          title={variant.color}
+                        >
+                          <span
+                            className="modal-colour-dot"
+                            aria-hidden="true"
+                            style={{
+                              backgroundColor:
+                                colourValues[String(variant.color || "").trim().toLowerCase()] || "#d8d8d8",
+                            }}
+                          />
+                          <span>{variant.color}</span>
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
@@ -1788,6 +2109,113 @@ function StoreApp() {
                   BUY NOW ↗
                 </button>
 
+                {/* DESKTOP — PINCODE DELIVERY CHECK */}
+                <div className="desktop-delivery-check">
+
+                  <div className="delivery-heading">
+                    <span>DELIVERY DETAILS</span>
+                    <p>Check estimated delivery to your location.</p>
+                  </div>
+
+                  <div className="delivery-input-row">
+                    <input
+                      type="text"
+                      inputMode="numeric"
+                      maxLength={6}
+                      placeholder="Enter 6-digit pincode"
+                      value={deliveryPincode}
+                      onChange={(e) => {
+                        setDeliveryPincode(e.target.value.replace(/\D/g, ""));
+                        setDeliveryMessage("");
+                      }}
+                    />
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!/^[1-9][0-9]{5}$/.test(deliveryPincode)) {
+                          setDeliveryMessage("Please enter a valid 6-digit pincode.");
+                          return;
+                        }
+
+                        setDeliveryMessage(
+                          "Estimated delivery: Within 7 days*"
+                        );
+                      }}
+                    >
+                      CHECK
+                    </button>
+                  </div>
+
+                  {deliveryMessage && (
+                    <p className="delivery-result">
+                      {deliveryMessage}
+                    </p>
+                  )}
+
+                  <p className="delivery-disclaimer">
+                    *Estimated timeframe, subject to delivery serviceability.
+                  </p>
+
+                </div>
+
+                {/* DESKTOP — PRODUCT HIGHLIGHTS */}
+                <div className="desktop-product-extra">
+
+                  <div className="modal-panel-section">
+                    <div className="modal-panel-label">
+                      <span>PRODUCT HIGHLIGHTS</span>
+                      <span className="modal-panel-line" />
+                    </div>
+
+                    <ul className="product-highlights-list">
+                      {(productHighlights[Number(selectedProduct.id)] || []).map(
+                        (highlight, index) => (
+                          <li key={index}>
+                            <span className="highlight-check">✓</span>
+                            <span>{highlight}</span>
+                          </li>
+                        )
+                      )}
+                    </ul>
+                  </div>
+
+                  {/* PRODUCT CARE */}
+                  <div className="modal-panel-section">
+                    <div className="modal-panel-label">
+                      <span>PRODUCT CARE</span>
+                      <span className="modal-panel-line" />
+                    </div>
+
+                    <ul className="product-highlights-list">
+                      <li>
+                        <span className="highlight-check">✓</span>
+                        <span>Wash with similar colours.</span>
+                      </li>
+                      <li>
+                        <span className="highlight-check">✓</span>
+                        <span>Avoid harsh bleach.</span>
+                      </li>
+                      <li>
+                        <span className="highlight-check">✓</span>
+                        <span>Follow the garment care label.</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                </div>
+                {/* MOBILE — STYLING TIP BELOW PURCHASE BUTTONS */}
+                <div className="product-styling-tip product-styling-tip-mobile">
+                  <span className="product-styling-label">
+                    STYLE IT YOUR WAY
+                  </span>
+
+                  <p>
+                    {productDescriptions[Number(selectedProduct.id)]?.styling ||
+                      "Pair it with your favourite wardrobe essentials to create your own look."}
+                  </p>
+                </div>
+
                 <p className="modal-small-note">
                   Easy everyday style. Made to be yours.
                 </p>
@@ -1828,6 +2256,16 @@ function StoreApp() {
                       ))}
                   </div>
                 </section>
+                {/* DESKTOP — FASHONE SIGNATURE */}
+                <div className="desktop-modal-signature">
+                  <img
+                    src="/images/fashone-signature.png"
+                    alt="FASHONE"
+                    className="modal-signature-logo"
+                  />
+
+                  <p>LESS NOISE. MORE STYLE.</p>
+                </div>
 
               </div>
 
