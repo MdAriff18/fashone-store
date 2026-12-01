@@ -998,11 +998,17 @@ function StoreApp() {
         <main>
           <section className="hero" id="home">
             <div className="hero-image-animated" key={heroIndex}>
-              <img
-                className="hero-image"
-                src={heroImages[heroIndex]}
-                alt="FASHONE premium men's fashion"
-              />
+              <picture>
+                <source
+                  media="(max-width: 700px)"
+                  srcSet="/images/mobile-hero.png"
+                />
+                <img
+                  className="hero-image"
+                  src={heroImages[heroIndex]}
+                  alt="FASHONE premium men's fashion"
+                />
+              </picture>
             </div>
 
             <div className="hero-shade" />
@@ -1356,12 +1362,87 @@ function StoreApp() {
             <a href="/shipping-policy">SHIPPING POLICY</a>
             <a href="/return-policy">RETURNS &amp; REFUNDS</a>
             <a href="/track-order">TRACK ORDER</a>
+            <a href="/track-order">HELP</a>
           </nav>
 
           <p className="footer-small">
             © {new Date().getFullYear()} FASHONE. ALL RIGHTS RESERVED.
           </p>
         </footer>
+
+        {/* MOBILE BOTTOM NAVIGATION */}
+        <nav className="mobile-bottom-nav" aria-label="Mobile navigation">
+
+          <button
+            type="button"
+            className="mobile-nav-item"
+            onClick={() => {
+              document.getElementById("collection")?.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+
+              window.setTimeout(() => {
+                document.getElementById("product-search")?.focus();
+              }, 400);
+            }}
+            aria-label="Search products"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.8" />
+              <path d="m16 16 5 5" />
+            </svg>
+            <span>SEARCH</span>
+          </button>
+
+          <a href="/#home" className="mobile-nav-item" aria-label="Home">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m3 10 9-7 9 7" />
+              <path d="M5 9v12h14V9" />
+              <path d="M9 21v-7h6v7" />
+            </svg>
+            <span>HOME</span>
+          </a>
+
+          <button
+            type="button"
+            className="mobile-nav-item"
+            onClick={() => setCartOpen(true)}
+            aria-label={`Open cart, ${cartCount} items`}
+          >
+            <span className="mobile-cart-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 8h14l1 13H4L5 8Z" />
+              <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+            </svg>
+
+              {cartCount > 0 && (
+                <span className="mobile-cart-count">{cartCount}</span>
+              )}
+            </span>
+            <span>BAG</span>
+          </button>
+
+          {/* MENU */}
+          <details className="mobile-menu">
+            <summary className="mobile-nav-item" aria-label="Open menu">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 6h18M3 12h18M3 18h18" />
+              </svg>
+              <span>MENU</span>
+            </summary>
+
+            <div className="mobile-menu-panel">
+              <a href="#collection">SHOP MEN</a>
+              <a href="#story">OUR STORY</a>
+              <a href="/orders">ORDERS</a>
+              <a href="/about">ABOUT US</a>
+              <a href="/contact">CONTACT</a>
+              <a href="/track-order">HELP / TRACK ORDER</a>
+            </div>
+          </details>
+
+        </nav>
 
         {/* PRODUCT DETAILS MODAL */}
         {selectedProduct && (
