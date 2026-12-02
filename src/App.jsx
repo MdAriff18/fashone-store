@@ -1420,14 +1420,22 @@ function StoreApp() {
             <span>SEARCH</span>
           </button>
 
-          <a href="/#home" className="mobile-nav-item" aria-label="Home">
+          <button
+            type="button"
+            className="mobile-nav-item mobile-home-button"
+            onClick={() => {
+              document.getElementById("home")?.scrollIntoView({
+                behavior: "smooth",
+              });
+            }}
+            aria-label="Go to home"
+          >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="m3 10 9-7 9 7" />
               <path d="M5 9v12h14V9" />
               <path d="M9 21v-7h6v7" />
             </svg>
-            <span>HOME</span>
-          </a>
+          </button>
 
           <button
             type="button"

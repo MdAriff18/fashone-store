@@ -8728,3 +8728,331 @@ body:has(.product-modal-backdrop) {
     scroll-snap-align: start !important;
   }
 }
+
+/* FASHONE — MOBILE HOMEPAGE PRODUCT IMAGES */
+@media (max-width: 650px) {
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .product-image-wrap {
+    aspect-ratio: 3 / 5 !important;
+  }
+
+  .product-image {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+}
+/* MOBILE — MEN'S COLLECTION HEADING */
+@media (max-width: 650px) {
+  .collection .section-heading h2 {
+    font-size: 22px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* FASHONE — FLOATING MOBILE NAVIGATION */
+@media (max-width: 700px) {
+
+  .mobile-bottom-nav {
+    position: static !important;
+    display: block !important;
+    height: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    pointer-events: none !important;
+  }
+
+  /* Search — top right */
+  .mobile-bottom-nav > .mobile-nav-item:nth-child(1) {
+    position: fixed !important;
+    top: 28px !important;
+    right: 65px !important;
+    z-index: 10010 !important;
+  }
+
+  /* Bag — top right */
+  .mobile-bottom-nav > .mobile-nav-item:nth-child(3) {
+    position: fixed !important;
+    top: 28px !important;
+    right: 15px !important;
+    z-index: 10010 !important;
+  }
+
+  /* Menu — top left */
+  .mobile-bottom-nav .mobile-menu {
+    position: fixed !important;
+    top: 28px !important;
+    left: 15px !important;
+    z-index: 10010 !important;
+    width: auto !important;
+    pointer-events: auto !important;
+  }
+
+  /* Hide icon labels */
+  .mobile-nav-item span:not(.mobile-cart-icon):not(.mobile-cart-count) {
+    display: none !important;
+  }
+
+  .mobile-nav-item {
+    flex: none !important;
+    width: 32px !important;
+    height: 32px !important;
+    padding: 4px !important;
+    pointer-events: auto !important;
+  }
+
+  /* Floating Home button — bottom right */
+  .mobile-bottom-nav .mobile-home-button {
+    position: fixed !important;
+    right: 18px !important;
+    bottom: 24px !important;
+    z-index: 10010 !important;
+    width: 48px !important;
+    height: 48px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 50% !important;
+    background: #111 !important;
+    color: #fff !important;
+    box-shadow: 0 4px 14px rgba(0,0,0,.18) !important;
+  }
+
+  .mobile-bottom-nav .mobile-home-button svg {
+    width: 21px !important;
+    height: 21px !important;
+  }
+
+  /* Menu dropdown below top-left icon */
+  .mobile-menu-panel {
+    position: fixed !important;
+    top: 68px !important;
+    left: 12px !important;
+    right: auto !important;
+    bottom: auto !important;
+  }
+
+  .site-shell {
+    padding-bottom: 0 !important;
+  }
+}
+/* MOBILE — BOLD & BRIGHT NAV ICONS */
+@media (max-width: 700px) {
+  .mobile-bottom-nav .mobile-nav-item svg {
+    width: 25px !important;
+    height: 25px !important;
+    stroke: #000 !important;
+    stroke-width: 2.4px !important;
+    fill: none !important;
+    opacity: 1 !important;
+  }
+
+  .mobile-bottom-nav .mobile-menu summary {
+    color: #000 !important;
+    font-weight: 800 !important;
+  }
+
+  .mobile-bottom-nav .mobile-cart-icon {
+    color: #000 !important;
+  }
+}
+/* FASHONE — Mobile Homepage Product Images */
+@media (max-width: 650px) {
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .product-image-wrap {
+    aspect-ratio: 3 / 5 !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+  }
+
+  .product-image {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    border-radius: 10px !important;
+  }
+}
+/* FASHONE — Mobile Hero Typography & Button */
+@media (max-width: 650px) {
+  .hero-copy h1 {
+    letter-spacing: 0.075em !important;
+    font-weight: 500 !important;
+    line-height: 1.25 !important;
+  }
+
+  .hero-copy .primary-button {
+    border-radius: 6px !important;
+  }
+
+}
+/* FASHONE — Mobile Footer Refinement */
+@media (max-width: 700px) {
+
+  /* Footer FASHONE — match GOOD STYLE. NO SPAM. font */
+  .footer .footer-logo {
+    font-family: var(--display) !important;
+    font-size: 42px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+  }
+
+  /* Remove highlighted boxes from ALL footer links */
+  .footer .footer-links a {
+    display: inline-block !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    font-weight: 400 !important;
+    transform: none !important;
+    text-decoration: none !important;
+  }
+
+  /* Remove underline animations from highlighted links */
+  .footer .footer-links a::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  .footer .footer-links a:hover {
+    background: transparent !important;
+    color: #fff !important;
+    border: none !important;
+    transform: none !important;
+  }
+}
+/* Hide all mobile navigation icons on product details */
+@media (max-width: 700px) {
+  body:has(.product-modal-backdrop) .mobile-bottom-nav > .mobile-nav-item,
+  body:has(.product-modal-backdrop) .mobile-bottom-nav .mobile-menu,
+  body:has(.product-modal-backdrop) .mobile-bottom-nav .mobile-home-button {
+    display: none !important;
+  }
+}
+/* Mobile Home Button — Visible White Icon */
+@media (max-width: 700px) {
+  .mobile-bottom-nav .mobile-home-button svg {
+    stroke: #fff !important;
+    fill: none !important;
+    stroke-width: 2.4px !important;
+    opacity: 1 !important;
+  }
+
+  .mobile-bottom-nav .mobile-home-button svg path {
+    stroke: #fff !important;
+    fill: none !important;
+  }
+}
+/* Mobile — Increase Category Text Size */
+@media (max-width: 700px) {
+  .collection-toolbar .category-list .category {
+    font-size: 12px !important;
+    font-weight: 300 !important;
+    letter-spacing: 0.3px !important;
+  }
+}
+
+
+/* FASHONE — MOBILE ONLY HERO ZOOM */
+
+@media (max-width: 700px) {
+
+  .hero .hero-image-animated {
+    overflow: hidden !important;
+    z-index: 0 !important;
+    animation: none !important;
+  }
+
+  .hero .hero-image-animated picture {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+
+    transform-origin: center center !important;
+    animation: fashoneMobilePictureZoom 14s ease-in-out infinite alternate !important;
+    will-change: transform;
+  }
+
+  .hero .hero-copy,
+  .hero .hero-index {
+    z-index: 2 !important;
+  }
+}
+
+@keyframes fashoneMobilePictureZoom {
+  0% {
+    transform: scale(1);
+  }
+
+  100% {
+    transform: scale(1.12);
+  }
+}
+/* FASHONE — DESKTOP HERO SLOW ZOOM */
+@media (min-width: 701px) {
+  .hero .hero-image-animated picture {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    transform-origin: center center !important;
+    animation: fashoneDesktopPictureZoom 14s ease-in-out infinite alternate !important;
+    will-change: transform;
+  }
+}
+
+@keyframes fashoneDesktopPictureZoom {
+  0% {
+    transform: scale(1);
+  }
+
+  100% {
+    transform: scale(1.10);
+  }
+}
+/* FASHONE — DESKTOP FOOTER: MATCH MOBILE STYLE */
+@media (min-width: 701px) {
+
+  .footer .footer-logo {
+    font-family: var(--display) !important;
+    font-size: 42px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+  }
+
+  .footer .footer-links a {
+    display: inline-block !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    font-weight: 400 !important;
+    transform: none !important;
+    text-decoration: none !important;
+  }
+
+  .footer .footer-links a::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  .footer .footer-links a:hover {
+    background: transparent !important;
+    color: inherit !important;
+    border: none !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
