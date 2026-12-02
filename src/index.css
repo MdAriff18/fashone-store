@@ -9056,3 +9056,127 @@ body:has(.product-modal-backdrop) {
     box-shadow: none !important;
   }
 }
+/* Hide mobile navigation while shopping bag is open */
+@media (max-width: 700px) {
+  body:has(.drawer-backdrop .cart-drawer) .mobile-bottom-nav {
+    display: none !important;
+  }
+}
+/* MOBILE — REMOVE LOGO AND FIT PAGE CONTENT */
+@media (max-width: 700px) {
+  .policy-site .policy-header-logo {
+    display: none !important;
+  }
+
+  .policy-site .policy-header {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .policy-site .policy-main {
+    margin-top: 0 !important;
+    padding-top: 10px !important;
+    transform: none !important;
+  }
+}
+
+/* POLICY PAGE — MOBILE HEADER ICONS */
+.policy-mobile-actions {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .policy-site .policy-header-logo {
+    display: none !important;
+  }
+
+  .policy-site .policy-nav {
+    display: none !important;
+  }
+
+  .policy-site .policy-mobile-actions {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    z-index: 100;
+  }
+
+  .policy-mobile-actions a,
+  .policy-mobile-actions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #111;
+    cursor: pointer;
+  }
+
+  .policy-mobile-actions svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+/* MOBILE POLICY PAGE — SEPARATE ICON HEADER */
+@media (max-width: 700px) {
+  .policy-site .policy-header {
+    height: 58px !important;
+    min-height: 58px !important;
+    padding: 0 20px !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    position: relative !important;
+    top: auto !important;
+    overflow: visible !important;
+    border-bottom: 1px solid #e5e5e5;
+    box-sizing: border-box !important;
+  }
+
+  .policy-site .policy-header-logo,
+  .policy-site .policy-nav {
+    display: none !important;
+  }
+
+  .policy-site .policy-mobile-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 22px !important;
+    height: 100% !important;
+  }
+
+  .policy-site .policy-main {
+    position: relative !important;
+    margin: 0 !important;
+    padding: 22px 20px 30px !important;
+    transform: none !important;
+    overflow: visible !important;
+  }
+}
+@media (max-width: 700px) {
+  .policy-site .policy-header {
+    height: 94px !important;
+    min-height: 74px !important;
+  }
+
+  .policy-site .policy-main {
+    padding-top: 22px !important;
+  }
+}

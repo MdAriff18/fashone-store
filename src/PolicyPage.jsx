@@ -93,24 +93,66 @@ export default function PolicyPage({ path }) {
 
   return (
     <div className="site-shell policy-site">
+
       <header className="policy-header">
-        
-      <a className="wordmark policy-header-logo" href="/#home" aria-label="FASHONE Home">
-        <img
-          src="/images/fashone-logo-transparent.png"
-          alt="FASHONE"
-          className="wordmark-image"
-        />
-      </a>
 
+        {/* FASHONE LOGO */}
+        <a
+          className="wordmark policy-header-logo"
+          href="/#home"
+          aria-label="FASHONE Home"
+        >
+          <img
+            src="/images/fashone-logo-transparent.png"
+            alt="FASHONE"
+            className="wordmark-image"
+          />
+        </a>
 
+        {/* DESKTOP NAVIGATION */}
         <nav className="policy-nav" aria-label="Main navigation">
           <a href="/">HOME</a>
           <a href="/#collection">SHOP MEN</a>
           <a href="/about">ABOUT</a>
           <a href="/track-order">TRACK ORDER</a>
         </nav>
+
+        {/* MOBILE TOP ICONS */}
+        <div className="policy-mobile-actions">
+
+          {/* HOME */}
+          <a href="/#home" aria-label="Home">
+            <svg viewBox="0 0 24 24">
+              <path d="m3 10 9-7 9 7" />
+              <path d="M5 9v12h14V9" />
+              <path d="M9 21v-7h6v7" />
+            </svg>
+          </a>
+
+          {/* SEARCH */}
+          <a href="/#collection" aria-label="Search">
+            <svg viewBox="0 0 24 24">
+              <circle cx="10.8" cy="10.8" r="6.8" />
+              <path d="m16 16 5 5" />
+            </svg>
+          </a>
+
+          {/* MENU */}
+          <button
+            type="button"
+            aria-label="Open menu"
+            onClick={() => {
+              window.location.href = "/#home";
+            }}
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+          </button>
+
+        </div>
       </header>
+
 
       <main className="policy-main">
         <p className="eyebrow">{page.label} / FASHONE</p>

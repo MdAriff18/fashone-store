@@ -1,5 +1,5 @@
 import PolicyPage from "./PolicyPage";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import "./index.css";
 import MyOrders from "./MyOrders";
 
@@ -736,11 +736,95 @@ function StoreApp() {
     0
   );
 
+  const previousOverlayRef = useRef(null);
+
+  const activeOverlay = sizeChartOpen
+    ? "size-guide"
+    : orderSuccess
+    ? "success"
+    : checkoutOpen
+    ? "checkout"
+    : cartOpen
+    ? "bag"
+    : selectedProduct
+    ? "product"
+    : null;
+
+  useEffect(() => {
+    const previousOverlay = previousOverlayRef.current;
+
+    // Overlay open ayinappudu browser history entry create cheyyi
+    if (activeOverlay && !previousOverlay) {
+      window.history.pushState(
+        {
+          ...window.history.state,
+          fashoneOverlay: activeOverlay,
+        },
+        ""
+      );
+    }
+
+    // Product nunchi Size Guide open chesthe separate history entry
+    else if (
+      activeOverlay === "size-guide" &&
+      previousOverlay === "product"
+    ) {
+      window.history.pushState(
+        {
+          ...window.history.state,
+          fashoneOverlay: activeOverlay,
+        },
+        ""
+      );
+    }
+
+    // Bag -> Checkout lanti screen changes ki existing entry replace cheyyi
+    else if (activeOverlay && previousOverlay) {
+      if (window.history.state?.fashoneOverlay) {
+        window.history.replaceState(
+          {
+            ...window.history.state,
+            fashoneOverlay: activeOverlay,
+          },
+          ""
+        );
+      }
+    }
+
+    // X button tho close chesthe browser history kuda sync cheyyi
+    else if (
+      !activeOverlay &&
+      previousOverlay &&
+      window.history.state?.fashoneOverlay
+    ) {
+      window.history.back();
+    }
+
+    previousOverlayRef.current = activeOverlay;
+  }, [activeOverlay]);
+
   useEffect(() => {
     function handleBrowserBack() {
-      if (selectedProduct) {
-        setSelectedProduct(null);
+      const currentOverlay = window.history.state?.fashoneOverlay;
+
+      if (currentOverlay !== "size-guide") {
         setSizeChartOpen(false);
+      }
+
+      if (currentOverlay !== "product") {
+        setSelectedProduct(null);
+      }
+
+      if (currentOverlay !== "bag") {
+        setCartOpen(false);
+      }
+
+      if (currentOverlay !== "checkout") {
+        setCheckoutOpen(false);
+      }
+
+      if (currentOverlay !== "success") {
+        setOrderSuccess(null);
       }
     }
 
@@ -749,17 +833,9 @@ function StoreApp() {
     return () => {
       window.removeEventListener("popstate", handleBrowserBack);
     };
-  }, [selectedProduct]);
+  }, []);
 
   function openProduct(product) {
-    // Product details first time open chestunnappudu browser history lo entry add chestham
-    if (!selectedProduct) {
-      window.history.pushState(
-        { ...window.history.state, fashoneProductModal: true },
-        ""
-      );
-    }
-
     setSelectedProduct(product);
     setSelectedSize("M");
     setSizeChartOpen(false);
@@ -780,12 +856,8 @@ function StoreApp() {
   }
 
   function closeProduct() {
-    if (window.history.state?.fashoneProductModal) {
-      window.history.back();
-    } else {
-      setSelectedProduct(null);
-      setSizeChartOpen(false);
-    }
+    setSelectedProduct(null);
+    setSizeChartOpen(false);
   }
 
   async function placeOrder(event) {
