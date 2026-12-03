@@ -4,8 +4,42 @@ import "./index.css";
 import MyOrders from "./MyOrders";
 
 const fallbackProducts = [
-  {
+    {
     id: 1,
+    name: "STAY SICK PUFF PRINTED TEE",
+    category: "T-Shirts",
+    price: 1399,
+    oldPrice: 1699,
+    color: "Black",
+    image: "/images/t-shirts/image1.png",
+    images: [
+      "/images/t-shirts/image1.png",
+      "/images/t-shirts/image2.png",
+      "/images/t-shirts/image3.png",
+      "/images/t-shirts/image4.png",
+      "/images/t-shirts/image5.png",
+    ], 
+    badge: "NEWLY ARRIVED",
+  },
+    {
+    id: 2,
+    name: "FASHONE SIGNATURE CAP",
+    category: "Caps",
+    price: 499,
+    oldPrice: 699,
+    color: "Off-White",
+    image: "/images/caps/cap2.png",
+    images: [
+      "/images/caps/cap2.png",
+      "/images/caps/cap1.png",
+      "/images/caps/cap3.png",
+      "/images/caps/cap4.png",
+      "/images/caps/cap5.png",
+    ], 
+    badge: "NEWLY ARRIVED",
+  },
+  {
+    id: 3,
     name: "JAPANESE PLAID PULLOVER",
     category: "Shirts",
     price: 2499,
@@ -21,7 +55,7 @@ const fallbackProducts = [
     badge: "LIMITED",
   },
   {
-    id: 2,
+    id: 4,
     name: "GRAPHIC RELAXED TEE",
     category: "T-Shirts",
     price: 699,
@@ -36,7 +70,7 @@ const fallbackProducts = [
     badge: "BEST SELLER",
   },
   {
-    id: 3,
+    id: 5,
     name: "CLASSIC OXFORD T-SHIRT",
     category: "T-Shirts",
     price: 1499,
@@ -51,7 +85,7 @@ const fallbackProducts = [
     badge: "NEW",
   },
   {
-    id: 4,
+    id: 6,
     name: "BLACK COLLARLESS CASUAL SHIRT",
     category: "Shirts",
     price: 749,
@@ -67,7 +101,7 @@ const fallbackProducts = [
     badge: "",
   },
   {
-    id: 5,
+    id: 7,
     name: "DOUBLE POCKET REGULAR FIT",
     category: "Shirts",
     price: 1599,
@@ -82,22 +116,7 @@ const fallbackProducts = [
     badge: "",
   },
   {
-    id: 6,
-    name: "STAY SICK PUFF PRINTED TEE",
-    category: "T-Shirts",
-    price: 1399,
-    oldPrice: 1699,
-    color: "Black",
-    image: "https://veirdo.in/cdn/shop/files/Artboard3-2026-05-11T150159.258.jpg?v=1778492085&width=360",
-    images: [
-      "https://veirdo.in/cdn/shop/files/Artboard3-2026-05-11T150159.258.jpg?v=1778492085&width=360",
-      "https://veirdo.in/cdn/shop/files/Artboard4-2026-05-11T150200.800.jpg?v=1778492085&width=360",
-      "https://veirdo.in/cdn/shop/files/Artboard5-2026-05-11T150202.456.jpg?v=1778492085&width=360",
-    ], 
-    badge: "",
-  },
-  {
-    id: 7,
+    id: 8,
     name: "GRAPHIC LETTER PRINTED TEE",
     category: "T-Shirts",
     price: 1599,
@@ -111,7 +130,7 @@ const fallbackProducts = [
     badge: "",
   },
   {
-    id: 8,
+    id: 9,
     name: "DICE PUFF PRINTED TEE",
     category: "T-Shirts",
     price: 1599,
@@ -126,7 +145,7 @@ const fallbackProducts = [
     badge: "",
   },
   {
-    id: 9,
+    id: 10,
     name: "MANDALA ROOTS PUFF PRINTED TEE",
     category: "T-Shirts",
     price: 799,
@@ -141,7 +160,7 @@ const fallbackProducts = [
     badge: "BESTSELLER",
   },
   {
-    id: 10,
+    id: 11,
     name: "CHINESE COLLAR CASUAL SHIRT",
     category: "Shirts",
     price: 1699,
@@ -156,7 +175,7 @@ const fallbackProducts = [
     badge: "NEW",
   },
   {
-    id: 11,
+    id: 12,
     name: "VERTICAL STRIPPED CASUAL SHIRT",
     category: "Shirts",
     price: 2499,
@@ -172,7 +191,7 @@ const fallbackProducts = [
     badge: "LIMITED",
   },
   {
-    id: 12,
+    id: 13,
     name: "OVERSIZED BAGGY TROUSER",
     category: "Trousers",
     price: 749,
@@ -187,7 +206,7 @@ const fallbackProducts = [
     badge: "",
   },
   {
-    id: 13,
+    id: 14,
     name: "NAVY LINEN SHIRT",
     category: "Shirts",
     price: 1599,
@@ -202,7 +221,7 @@ const fallbackProducts = [
     badge: "",
   },
   {
-    id: 14,
+    id: 15,
     name: "BARREL FIT SUIT TROUSER WITH TAB",
     category: "Trousers",
     price: 1399,
@@ -218,7 +237,7 @@ const fallbackProducts = [
     badge: "",
   },
   {
-    id: 15,
+    id: 16,
     name: "REGULAR FIT PINSTRIPE SUIT TROUSER",
     category: "Trousers",
     price: 1399,
@@ -234,7 +253,7 @@ const fallbackProducts = [
     badge: "",
   },
   {
-    id: 16,
+    id: 17,
     name: "RELAXED FIT PLEATED SUIT TROUSER",
     category: "Trousers",
     price: 1599,
@@ -250,7 +269,7 @@ const fallbackProducts = [
     badge: "",
   },
   {
-    id: 17,
+    id: 18,
     name: "DOTTED BLACK LENIN TROUSER",
     category: "Trousers",
     price: 1599,
@@ -266,7 +285,7 @@ const fallbackProducts = [
     badge: "",
   },
   {
-    id: 18,
+    id: 19,
     name: "COMFORT SUIT TROUSER",
     category: "Trousers",
     price: 1599,
@@ -480,7 +499,7 @@ const productHighlights = {
   ],
 };
 
-const categories = ["All", "T-Shirts", "Shirts", "Trousers", "Jackets"];
+const categories = ["All", "T-Shirts", "Shirts", "Trousers", "Caps", "Jackets"];
 
 const money = (amount) =>
   new Intl.NumberFormat("en-IN", {
