@@ -9180,3 +9180,49 @@ body:has(.product-modal-backdrop) {
     padding-top: 22px !important;
   }
 }
+@media (max-width: 700px) {
+  .policy-site .policy-header {
+    justify-content: space-between !important;
+  }
+
+  .policy-site .policy-header-logo {
+    display: flex !important;
+    position: static !important;
+    align-items: center !important;
+    margin: 0 !important;
+  }
+
+  .policy-site .policy-header-logo img {
+    width: 105px !important;
+    height: auto !important;
+  }
+}
+@media (max-width: 700px) {
+  .policy-site .policy-header .policy-header-logo img.wordmark-image {
+    width: 100px !important;
+    max-width: 100px !important;
+    height: auto !important;
+    max-height: 30px !important;
+    object-fit: contain !important;
+  }
+}
+@media (max-width: 700px) {
+  .policy-site .policy-header .policy-header-logo img.wordmark-image {
+    width: 50px !important;
+    max-width: none !important;
+    max-height: none !important;
+    height: auto !important;
+    transform: scale(1.12) !important;
+    transform-origin: left center !important;
+  }
+}
+@media (max-width: 700px) {
+  .policy-site .policy-header .policy-header-logo {
+    margin-left: 33px !important;
+  }
+}
+@media (max-width: 700px) {
+  .policy-site .policy-mobile-actions {
+    transform: translateY(-15px) !important;
+  }
+}

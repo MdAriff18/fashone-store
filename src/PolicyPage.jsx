@@ -103,7 +103,7 @@ export default function PolicyPage({ path }) {
           aria-label="FASHONE Home"
         >
           <img
-            src="/images/fashone-logo-transparent.png"
+            src="/images/fashone-logo.png"
             alt="FASHONE"
             className="wordmark-image"
           />
