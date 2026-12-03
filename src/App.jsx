@@ -583,6 +583,13 @@ function StoreApp() {
   const [cartOpen, setCartOpen] = useState(false);
   const [notice, setNotice] = useState("");
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [zoomedImage, setZoomedImage] = useState(null);
+  const [viewerImageIndex, setViewerImageIndex] = useState(0);
+  const [viewerZoom, setViewerZoom] = useState(1);
+  const [viewerPosition, setViewerPosition] = useState({ x: 0, y: 0 });
+  const viewerPointers = useRef(new Map());
+  const viewerGesture = useRef({});
+  const [imageZoom, setImageZoom] = useState(1);
   const [selectedSize, setSelectedSize] = useState("M");
   const [sizeChartOpen, setSizeChartOpen] = useState(false);
   const [optionsPanelMode, setOptionsPanelMode] = useState("open");
@@ -714,7 +721,10 @@ function StoreApp() {
 
     const handleEscape = (event) => {
       if (event.key === "Escape") {
-        if (sizeChartOpen) {
+        if (zoomedImage) {
+          setZoomedImage(null);
+          setImageZoom(1);
+        } else if (sizeChartOpen) {
           setSizeChartOpen(false);
         } else {
           setSelectedProduct(null);
@@ -877,6 +887,36 @@ function StoreApp() {
   function closeProduct() {
     setSelectedProduct(null);
     setSizeChartOpen(false);
+  }
+  function showPreviousImage() {
+    const images = selectedProduct?.images?.length
+      ? selectedProduct.images
+      : [selectedProduct.image];
+
+    if (images.length <= 1) return;
+
+    const newIndex =
+      (viewerImageIndex - 1 + images.length) % images.length;
+
+    setViewerImageIndex(newIndex);
+    setZoomedImage(images[newIndex]);
+    setViewerZoom(1);
+    setViewerPosition({ x: 0, y: 0 });
+  }
+
+  function showNextImage() {
+    const images = selectedProduct?.images?.length
+      ? selectedProduct.images
+      : [selectedProduct.image];
+
+    if (images.length <= 1) return;
+
+    const newIndex = (viewerImageIndex + 1) % images.length;
+
+    setViewerImageIndex(newIndex);
+    setZoomedImage(images[newIndex]);
+    setViewerZoom(1);
+    setViewerPosition({ x: 0, y: 0 });
   }
 
   async function placeOrder(event) {
@@ -1708,17 +1748,8 @@ function StoreApp() {
 
               {/* LEFT 40% — PRODUCT IMAGE GALLERY */}
 
+              {/* PRODUCT IMAGE GALLERY */}
               <div className="product-modal-image-wrap">
-
-                {/* FASHONE LOGO — TOP LEFT */}
-                <div className="product-gallery-brand">
-                  <img
-                    src="/images/fashone-logo.png"
-                    alt="FASHONE"
-                  />
-                </div>
-
-                {/* PRODUCT IMAGES */}
                 {(selectedProduct.images?.length > 0
                   ? selectedProduct.images
                   : [selectedProduct.image]
@@ -1728,11 +1759,17 @@ function StoreApp() {
                     src={imageUrl}
                     alt={`${selectedProduct.name} - Pose ${index + 1}`}
                     loading={index === 0 ? "eager" : "lazy"}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setViewerImageIndex(index);
+                      setZoomedImage(imageUrl);
+                      setViewerZoom(1);
+                      setViewerPosition({ x: 0, y: 0 });
+                    }}
+                    style={{ cursor: "zoom-in" }}
                   />
                 ))}
-
               </div>
-
 
               {/* MIDDLE 20% — SIZES, COLOURS AND HIGHLIGHTS */}
               <div className="product-modal-options">
@@ -2410,6 +2447,154 @@ function StoreApp() {
                 </div>
               )}
             </section>
+          </div>
+        )}
+        {/* FULLSCREEN PRODUCT IMAGE VIEWER */}
+        {zoomedImage && (
+          <div
+            className="fashone-image-viewer"
+            onClick={() => setZoomedImage(null)}
+          >
+            <button
+              className="fashone-viewer-close"
+              onClick={() => setZoomedImage(null)}
+              aria-label="Close image viewer"
+            >
+              ×
+            </button>
+
+            <button
+              type = "button"
+              className="fashone-viewer-arrow fashone-viewer-prev"
+              onClick={(e) => {
+                e.stopPropagation();
+                showPreviousImage();
+              }}
+              aria-label="Previous image"
+            >
+              &#10094;
+            </button>
+
+            <button
+              type = "button"
+              className="fashone-viewer-arrow fashone-viewer-next"
+              onClick={(e) => {
+                e.stopPropagation();
+                showNextImage();
+              }}
+              aria-label="Next image"
+            >
+              &#10095;
+            </button>
+
+            <div
+              className="fashone-viewer-stage"
+              onClick={(e) => e.stopPropagation()}
+              onPointerDown={(e) => {
+                e.currentTarget.setPointerCapture(e.pointerId);
+
+                const pointers = viewerPointers.current;
+                pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+                if (pointers.size === 1) {
+                  viewerGesture.current = {
+                    startX: e.clientX,
+                    startY: e.clientY,
+                    startPosition: viewerPosition,
+                  };
+                } else if (pointers.size === 2) {
+                  const pts = [...pointers.values()];
+                  const dx = pts[0].x - pts[1].x;
+                  const dy = pts[0].y - pts[1].y;
+
+                  viewerGesture.current = {
+                    pinchDistance: Math.hypot(dx, dy),
+                    pinchZoom: viewerZoom,
+                    startPosition: viewerPosition,
+                    midX: (pts[0].x + pts[1].x) / 2,
+                    midY: (pts[0].y + pts[1].y) / 2,
+                  };
+                }
+              }}
+              onPointerMove={(e) => {
+                const pointers = viewerPointers.current;
+                if (!pointers.has(e.pointerId)) return;
+
+                pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+                if (pointers.size === 1 && viewerZoom > 1) {
+                  const g = viewerGesture.current;
+
+                  setViewerPosition({
+                    x: g.startPosition.x + e.clientX - g.startX,
+                    y: g.startPosition.y + e.clientY - g.startY,
+                  });
+                }
+
+                if (pointers.size === 2) {
+                  const pts = [...pointers.values()];
+                  const dx = pts[0].x - pts[1].x;
+                  const dy = pts[0].y - pts[1].y;
+                  const distance = Math.hypot(dx, dy);
+                  const g = viewerGesture.current;
+
+                  if (g.pinchDistance) {
+                    setViewerZoom(
+                      Math.min(5, Math.max(1, g.pinchZoom * distance / g.pinchDistance))
+                    );
+
+                    setViewerPosition({
+                      x: g.startPosition.x + ((pts[0].x + pts[1].x) / 2 - g.midX),
+                      y: g.startPosition.y + ((pts[0].y + pts[1].y) / 2 - g.midY),
+                    });
+                  }
+                }
+              }}
+              onPointerUp={(e) => {
+                const pointers = viewerPointers.current;
+                pointers.delete(e.pointerId);
+
+                if (pointers.size === 1) {
+                  const remaining = [...pointers.values()][0];
+                  viewerGesture.current = {
+                    startX: remaining.x,
+                    startY: remaining.y,
+                    startPosition: viewerPosition,
+                  };
+                }
+              }}
+              onPointerCancel={(e) => {
+                viewerPointers.current.delete(e.pointerId);
+              }}
+              onWheel={(e) => {
+                e.preventDefault();
+                setViewerZoom((z) =>
+                  Math.min(5, Math.max(1, z + (e.deltaY < 0 ? 0.25 : -0.25)))
+                );
+              }}
+            >
+              <img
+                src={zoomedImage}
+                alt="Zoomed product"
+                draggable={false}
+                className="fashone-viewer-image"
+                style={{
+                  transform: `translate(${viewerPosition.x}px, ${viewerPosition.y}px) scale(${viewerZoom})`,
+                }}
+              />
+            </div>
+
+            <div
+              className="fashone-viewer-controls"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button onClick={() => setViewerZoom((z) => Math.min(5, z + 0.5))}>+</button>
+              <button onClick={() => setViewerZoom((z) => Math.max(1, z - 0.5))}>−</button>
+              <button onClick={() => {
+                setViewerZoom(1);
+                setViewerPosition({ x: 0, y: 0 });
+              }}>RESET</button>
+            </div>
           </div>
         )}
 
