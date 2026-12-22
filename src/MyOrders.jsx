@@ -76,7 +76,9 @@ export default function MyOrders() {
 
       <section style={styles.heading}>
         <p style={styles.eyebrow}>FASHONE / YOUR ACCOUNT</p>
-        <h1 style={styles.title}>YOUR ORDERS.</h1>
+        <h1 style={styles.title}>
+          YOUR <span>ORDERS.</span>
+        </h1>
         <p style={styles.subtitle}>
           View your previous purchases and check their latest status.
         </p>

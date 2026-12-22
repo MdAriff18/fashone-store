@@ -517,6 +517,18 @@ function readSavedCart() {
   }
 }
 
+function readSavedWishlist() {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem("fashone-wishlist")
+    );
+
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+}
+
 function BrandIntro() {
   return (
     <div className="fashone-intro" role="status" aria-label="FASHONE">
@@ -599,7 +611,8 @@ function StoreApp() {
   const [orderSuccess, setOrderSuccess] = useState(null);
   const [deliveryPincode, setDeliveryPincode] = useState("");
   const [deliveryMessage, setDeliveryMessage] = useState("");
-
+  const [wishlist, setWishlist] = useState(readSavedWishlist);
+  const [wishlistOpen, setWishlistOpen] = useState(false);
   const [customer, setCustomer] = useState({
     customer_name: "",
     phone: "",
@@ -688,6 +701,74 @@ function StoreApp() {
   }, []);
 
   useEffect(() => {
+  localStorage.setItem(
+    "fashone-wishlist",
+    JSON.stringify(wishlist)
+  );
+}, [wishlist]);
+
+const wishlistCount = wishlist.length;
+
+const wishlistProducts = products.filter((product) =>
+  wishlist.includes(Number(product.id))
+);
+
+function toggleWishlist(productId) {
+  const id = Number(productId);
+
+  setWishlist((current) =>
+    current.includes(id)
+      ? current.filter((savedId) => savedId !== id)
+      : [...current, id]
+  );
+}
+
+function moveWishlistToBag(product) {
+  const stock = Number(product.stockQuantity ?? 0);
+
+  const existing = cart.find(
+    (item) =>
+      Number(item.id) === Number(product.id) &&
+      item.size === "M"
+  );
+
+  if (stock <= 0 || (existing && existing.quantity >= stock)) {
+    setNotice(
+      stock <= 0
+        ? "Sorry, this product is out of stock."
+        : `Only ${stock} item(s) available in stock.`
+    );
+    setWishlistOpen(false);
+    setCartOpen(true);
+    return;
+  }
+
+  setWishlist((current) =>
+    current.filter((id) => id !== Number(product.id))
+  );
+
+  setWishlistOpen(false);
+
+  addToCart({ ...product, size: "M" });
+}
+
+useEffect(() => {
+  if (!wishlistOpen) return;
+
+  function closeWishlistOnEscape(event) {
+    if (event.key === "Escape") {
+      setWishlistOpen(false);
+    }
+  }
+
+  window.addEventListener("keydown", closeWishlistOnEscape);
+
+  return () => {
+    window.removeEventListener("keydown", closeWishlistOnEscape);
+  };
+}, [wishlistOpen]);
+
+  useEffect(() => {
     const timer = window.setTimeout(() => {
       setShowIntro(false);
     }, 3800);
@@ -704,6 +785,7 @@ function StoreApp() {
     const shouldLockScroll =
       Boolean(selectedProduct) ||
       cartOpen ||
+      wishlistOpen ||
       checkoutOpen ||
       Boolean(orderSuccess);
 
@@ -715,7 +797,7 @@ function StoreApp() {
     return () => {
       document.body.style.overflow = previousOverflow;
     };
-  }, [selectedProduct, cartOpen, checkoutOpen, orderSuccess]);
+  }, [selectedProduct, cartOpen, wishlistOpen, checkoutOpen, orderSuccess]);
 
   useEffect(() => {
     if (!selectedProduct && !sizeChartOpen) return undefined;
@@ -1144,6 +1226,14 @@ function StoreApp() {
             </button>
 
             <button
+              type="button"
+              className="wishlist-nav-button"
+              onClick={() => setWishlistOpen(true)}
+            >
+            ✧ WISHLIST ({wishlistCount})
+            </button>
+
+            <button
               className="bag-button"
               onClick={() => setCartOpen((current) => !current)}
             >
@@ -1281,6 +1371,29 @@ function StoreApp() {
                     {product.badge && (
                       <span className="product-badge">{product.badge}</span>
                     )}
+
+                    <button
+                      type="button"
+                      className={`wishlist-heart ${
+                        wishlist.includes(Number(product.id)) ? "is-active" : ""
+                      }`}
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        toggleWishlist(product.id);
+                      }}
+                      aria-label={
+                        wishlist.includes(Number(product.id))
+                          ? "Remove from wishlist"
+                          : "Add to wishlist"
+                      }
+                      title={
+                        wishlist.includes(Number(product.id))
+                          ? "Remove from wishlist"
+                          : "Add to wishlist"
+                      }
+                    >
+                      {wishlist.includes(Number(product.id)) ? "✦" : "✧"}
+                    </button>
 
                     <button
                       className="quick-add"
@@ -1483,7 +1596,11 @@ function StoreApp() {
 
           <section className="newsletter">
             <p className="eyebrow">STAY IN THE LOOP</p>
-            <h2>GOOD STYLE. NO SPAM.</h2>
+            <h2>
+              GOOD STYLE.
+              <br/>
+              NO SPAM.
+            </h2>
             <p>
               Be first to hear about new drops and collection updates.
             </p>
@@ -2649,7 +2766,7 @@ function StoreApp() {
               <div className="drawer-heading">
                 <div>
                   <p className="eyebrow">YOUR SELECTION</p>
-                  <h2>YOUR BAG ({cartCount})</h2>
+                  <h2>YOUR <span>BAG</span> ({cartCount})</h2>
                 </div>
 
                 <button
@@ -2761,6 +2878,80 @@ function StoreApp() {
                     </button>
                   </div>
                 </>
+              )}
+            </aside>
+          </div>
+        )}
+
+        {/* FASHONE WISHLIST DRAWER */}
+        {wishlistOpen && (
+          <div
+            className="drawer-backdrop"
+            onClick={() => setWishlistOpen(false)}
+          >
+            <aside
+              className="cart-drawer wishlist-drawer"
+              onClick={(event) => event.stopPropagation()}
+              aria-label="Wishlist"
+            >
+              <div className="drawer-heading">
+                <div>
+                  <p className="eyebrow">YOUR SELECTION</p>
+                  <h2 className="saved-pieces-title">
+                    SAVED <span>PIECES</span>
+                  </h2>
+                </div>
+
+                <button
+                  className="close-button"
+                  onClick={() => setWishlistOpen(false)}
+                  aria-label="Close wishlist"
+                >
+                  ×
+                </button>
+              </div>
+
+              {wishlistProducts.length === 0 ? (
+                <div className="empty-cart">
+                  <p>Your wishlist is waiting for something good.</p>
+
+                  <button
+                    className="primary-button"
+                    onClick={() => setWishlistOpen(false)}
+                  >
+                    CONTINUE SHOPPING
+                  </button>
+                </div>
+              ) : (
+                <div className="wishlist-items">
+                  {wishlistProducts.map((product) => (
+                    <div className="wishlist-item" key={product.id}>
+                      <img src={product.image} alt={product.name} />
+
+                      <div className="wishlist-item-details">
+                        <h3>{product.name}</h3>
+                        <p>{product.color}</p>
+                        <strong>{money(product.price)}</strong>
+
+                        <button
+                          type="button"
+                          className="wishlist-move-button"
+                          onClick={() => moveWishlistToBag(product)}
+                        >
+                          MOVE TO BAG +
+                        </button>
+
+                        <button
+                          type="button"
+                          className="wishlist-remove-button"
+                          onClick={() => toggleWishlist(product.id)}
+                        >
+                          REMOVE ×
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               )}
             </aside>
           </div>
