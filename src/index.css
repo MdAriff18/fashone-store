@@ -11393,3 +11393,230 @@ body:has(.product-modal-backdrop) {
     white-space: nowrap !important;
   }
 }
+
+/* FASHONE ADVANCED FILTERS - DESKTOP */
+@media (min-width: 769px) {
+  .advanced-filter-bar {
+    margin: 22px 0 30px;
+    padding: 20px 0;
+    border-top: 1px solid rgba(9, 9, 9, 0.18);
+    border-bottom: 1px solid rgba(9, 9, 9, 0.18);
+  }
+
+  .advanced-filter-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    font-family: var(--display);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #090909;
+  }
+
+  .advanced-filter-heading button {
+    background: transparent;
+    border: none;
+    color: #777;
+    font-family: var(--display);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    transition: color 0.25s ease;
+  }
+
+  .advanced-filter-heading button:hover {
+    color: #090909;
+  }
+
+  .advanced-filter-controls {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .filter-control {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .filter-control label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #777;
+  }
+
+  .filter-control select,
+  .filter-control input {
+    width: 100%;
+    min-height: 42px;
+    padding: 0 12px;
+    background: transparent;
+    border: 1px solid rgba(9, 9, 9, 0.25);
+    border-radius: 0;
+    color: #090909;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    outline: none;
+  }
+
+  .filter-control select:focus,
+  .filter-control input:focus {
+    border-color: #090909;
+  }
+}
+/* DESKTOP - FILTER & SORT BUTTON */
+@media (min-width: 769px) {
+  .filter-sort-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 15px 30px;
+    background: transparent;
+    color: #090909;
+    border: 1px solid #090909;
+    font-family: var(--display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .filter-sort-button:hover {
+    background: #090909 !important;
+    color: #F2EDE4 !important;
+    border-color: #090909 !important;
+  }
+}
+@media (min-width: 769px) {
+  .advanced-filter-bar {
+    border-top: none !important;
+    border-bottom: none !important;
+  }
+}
+@media (min-width: 769px) {
+  .size-filter-options {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .size-filter-options button {
+    min-width: 38px;
+    padding: 10px;
+    border: 1px solid #090909;
+    background: transparent;
+    color: #090909;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .size-filter-options button.selected,
+  .size-filter-options button:hover {
+    background: #090909;
+    color: #F2EDE4;
+  }
+}
+@media (min-width: 769px) {
+  .delivery-check-button {
+    background-color: #090909 !important;
+    color: #F2EDE4 !important;
+    border: 1px solid #090909 !important;
+  }
+}
+
+/* FASHONE PREMIUM PRODUCT MAGNIFIER */
+@media (min-width: 769px) {
+  .product-magnifier-container {
+    position: relative;
+    overflow: hidden;
+    cursor: crosshair;
+  }
+
+  .product-magnifier-container > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.3s ease;
+  }
+
+
+  .product-magnifier-lens {
+    display: none;
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    border: 2px solid #F2EDE4;
+    box-shadow:
+      0 12px 35px rgba(0, 0, 0, 0.28),
+      0 0 0 1px rgba(9, 9, 9, 0.15);
+    pointer-events: none;
+    z-index: 10;
+    transform: translate(-50%, -50%);
+    background-repeat: no-repeat;
+    background-size: 300% 300%;
+    transition: top 0.04s ease, left 0.04s ease;
+    will-change: top, left;
+  }
+
+
+  .product-magnifier-container:hover .product-magnifier-lens {
+    display: block;
+    transition: top 0.04s ease, left 0.04s ease;
+    will-change: top, left;
+  }
+  .product-magnifier-container:not(:hover) .product-magnifier-lens {
+    display: none;
+  }
+}
+
+@media (min-width: 769px) {
+  .product-magnifier-container {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .magnifier-toggle-button {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    z-index: 20;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #090909;
+    border-radius: 50%;
+    background: #F2EDE4;
+    color: #090909;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .magnifier-toggle-button svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+  }
+
+  .product-magnifier-lens {
+    display: none !important;
+  }
+
+  .product-magnifier-container.magnifier-active
+  .product-magnifier-lens {
+    display: block !important;
+  }
+}

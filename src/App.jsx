@@ -592,6 +592,11 @@ function StoreApp() {
   const [showIntro, setShowIntro] = useState(true);
   const [category, setCategory] = useState("All");
   const [search, setSearch] = useState("");
+  const [magnifierEnabled, setMagnifierEnabled] = useState(false);
+  const [colorFilter, setColorFilter] = useState("All");
+  const [minPrice, setMinPrice] = useState("");
+  const [maxPrice, setMaxPrice] = useState("");
+  const [sortBy, setSortBy] = useState("featured");
   const [cart, setCart] = useState(readSavedCart);
   const [cartOpen, setCartOpen] = useState(false);
   const [notice, setNotice] = useState("");
@@ -604,6 +609,8 @@ function StoreApp() {
   const viewerGesture = useRef({});
   const [imageZoom, setImageZoom] = useState(1);
   const [selectedSize, setSelectedSize] = useState("M");
+  const [selectedSizes, setSelectedSizes] = useState([]);
+  const availableSizes = ["S", "M", "L", "XL", "XXL"];
   const [sizeChartOpen, setSizeChartOpen] = useState(false);
   const [optionsPanelMode, setOptionsPanelMode] = useState("open");
   const [checkoutOpen, setCheckoutOpen] = useState(false);
@@ -613,6 +620,11 @@ function StoreApp() {
   const [deliveryMessage, setDeliveryMessage] = useState("");
   const [wishlist, setWishlist] = useState(readSavedWishlist);
   const [wishlistOpen, setWishlistOpen] = useState(false);
+  const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
+  const [magnifierPosition, setMagnifierPosition] = useState({
+    x: 50,
+    y: 50,
+  });
   const [customer, setCustomer] = useState({
     customer_name: "",
     phone: "",
@@ -822,20 +834,92 @@ useEffect(() => {
     };
   }, [selectedProduct, sizeChartOpen]);
 
-  const filteredProducts = useMemo(() => {
-    return products.filter((product) => {
-      const matchesCategory =
-        category === "All" || product.category === category;
+const filteredProducts = useMemo(() => {
+  let result = products.filter((product) => {
+    const matchesCategory =
+      category === "All" || product.category === category;
 
-      const searchTerm = search.toLowerCase();
+    const searchTerm = search.toLowerCase();
+    const productSizes = Array.isArray(product.sizes)
+      ? product.sizes
+      : product.size
+        ? [product.size]
+        : [];
 
-      const matchesSearch =
-        String(product.name || "").toLowerCase().includes(searchTerm) ||
-        String(product.color || "").toLowerCase().includes(searchTerm);
+    const matchesSize =
+      selectedSizes.length === 0 ||
+      selectedSizes.some((size) => productSizes.includes(size));
 
-      return matchesCategory && matchesSearch;
+    const matchesSearch =
+      String(product.name || "").toLowerCase().includes(searchTerm) ||
+      String(product.color || "").toLowerCase().includes(searchTerm);
+
+    const matchesColor =
+      colorFilter === "All" || product.color === colorFilter;
+
+    const price = Number(product.price || 0);
+
+    const matchesMinPrice =
+      minPrice === "" || price >= Number(minPrice);
+
+    const matchesMaxPrice =
+      maxPrice === "" || price <= Number(maxPrice);
+
+    return (
+      matchesCategory &&
+      matchesSearch &&
+      matchesColor &&
+      matchesMinPrice &&
+      matchesMaxPrice &&
+      matchesSize
+    );
+  });
+
+  if (sortBy === "low-high") {
+    result.sort((a, b) => Number(a.price) - Number(b.price));
+  } else if (sortBy === "high-low") {
+    result.sort((a, b) => Number(b.price) - Number(a.price));
+  } else if (sortBy === "newest") {
+    result.sort((a, b) => {
+      const dateA = new Date(
+        a.createdAt || a.created_at || 0
+      ).getTime();
+
+      const dateB = new Date(
+        b.createdAt || b.created_at || 0
+      ).getTime();
+
+      if (dateA && dateB) return dateB - dateA;
+
+      return Number(b.id) - Number(a.id);
     });
-  }, [products, category, search]);
+  }
+
+  return result;
+}, [
+  products,
+  category,
+  search,
+  colorFilter,
+  minPrice,
+  maxPrice,
+  sortBy,
+  selectedSizes,
+]);
+
+const availableColors = [
+  ...new Set(products.map((product) => product.color).filter(Boolean)),
+];
+
+function clearProductFilters() {
+  setCategory("All");
+  setSearch("");
+  setColorFilter("All");
+  setMinPrice("");
+  setMaxPrice("");
+  setSortBy("featured");
+  setSelectedSizes([]);
+}
 
   const cartCount = cart.reduce(
     (sum, item) => sum + Number(item.quantity || 0),
@@ -1332,6 +1416,99 @@ useEffect(() => {
                     {item}
                   </button>
                 ))}
+              </div>
+              <div className="advanced-filter-bar">
+                <button
+                  type="button"
+                  className="filter-sort-button"
+                  onClick={() => setShowAdvancedFilters((prev) => !prev)}
+                >
+                  FILTER & SORT {showAdvancedFilters ? "−" : "+"}
+                </button>
+
+                {showAdvancedFilters && (
+                  <div className="advanced-filter-controls">
+
+                    <div className="filter-control size-filter-control">
+                      <label>SIZE</label>
+                      <div className="size-filter-options">
+                        {availableSizes.map((size) => (
+                          <button
+                            key={size}
+                            type="button"
+                            className={selectedSizes.includes(size) ? "selected" : ""}
+                            onClick={() => {
+                              setSelectedSizes((prev) =>
+                                prev.includes(size)
+                                  ? prev.filter((item) => item !== size)
+                                  : [...prev, size]
+                              );
+                            }}
+                          >
+                            {size}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="filter-control">
+                      <label htmlFor="color-filter">COLOUR</label>
+                      <select
+                        id="color-filter"
+                        value={colorFilter}
+                        onChange={(e) => setColorFilter(e.target.value)}
+                      >
+                        <option value="All">All Colours</option>
+                        {availableColors.map((color) => (
+                          <option key={color} value={color}>{color}</option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="filter-control">
+                      <label htmlFor="min-price">MIN PRICE (₹)</label>
+                      <input
+                        id="min-price"
+                        type="number"
+                        min="0"
+                        placeholder="Min"
+                        value={minPrice}
+                        onChange={(e) => setMinPrice(e.target.value)}
+                      />
+                    </div>
+
+                    <div className="filter-control">
+                      <label htmlFor="max-price">MAX PRICE (₹)</label>
+                      <input
+                        id="max-price"
+                        type="number"
+                        min="0"
+                        placeholder="Max"
+                        value={maxPrice}
+                        onChange={(e) => setMaxPrice(e.target.value)}
+                      />
+                    </div>
+
+                    <div className="filter-control">
+                      <label htmlFor="sort-products">SORT BY</label>
+                      <select
+                        id="sort-products"
+                        value={sortBy}
+                        onChange={(e) => setSortBy(e.target.value)}
+                      >
+                        <option value="featured">Featured</option>
+                        <option value="newest">Newest First</option>
+                        <option value="low-high">Price: Low to High</option>
+                        <option value="high-low">Price: High to Low</option>
+                      </select>
+                    </div>
+
+                    <button type="button" onClick={clearProductFilters}>
+                      CLEAR ALL ↗
+                    </button>
+
+                  </div>
+                )}
               </div>
 
               <span className="result-count">
@@ -1900,18 +2077,28 @@ useEffect(() => {
               )}
 
               {/* LEFT 40% — PRODUCT IMAGE GALLERY */}
-
               {/* PRODUCT IMAGE GALLERY */}
               <div className="product-modal-image-wrap">
                 {(selectedProduct.images?.length > 0
                   ? selectedProduct.images
                   : [selectedProduct.image]
                 ).map((imageUrl, index) => (
-                  <img
+                  <div
                     key={`${imageUrl}-${index}`}
-                    src={imageUrl}
-                    alt={`${selectedProduct.name} - Pose ${index + 1}`}
-                    loading={index === 0 ? "eager" : "lazy"}
+                    className={`product-magnifier-container ${
+                      magnifierEnabled ? "magnifier-active" : ""
+                    }`}
+                    onMouseMove={(e) => {
+                      const rect = e.currentTarget.getBoundingClientRect();
+
+                      setMagnifierPosition({
+                        x: ((e.clientX - rect.left) / rect.width) * 100,
+                        y: ((e.clientY - rect.top) / rect.height) * 100,
+                      });
+                    }}
+                    onMouseLeave={() =>
+                      setMagnifierPosition({ x: 50, y: 50 })
+                    }
                     onClick={(e) => {
                       e.stopPropagation();
                       setViewerImageIndex(index);
@@ -1919,10 +2106,42 @@ useEffect(() => {
                       setViewerZoom(1);
                       setViewerPosition({ x: 0, y: 0 });
                     }}
-                    style={{ cursor: "zoom-in" }}
-                  />
+                  >
+                    <button
+                      type="button"
+                      className="magnifier-toggle-button"
+                      title="Toggle image magnifier"
+                      aria-label="Toggle image magnifier"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setMagnifierEnabled((prev) => !prev);
+                      }}
+                    >
+                      <svg viewBox="0 0 24 24">
+                        <circle cx="10.5" cy="10.5" r="6.5" />
+                        <path d="m15.5 15.5 5 5" />
+                        <path d="M10.5 7v7M7 10.5h7" />
+                      </svg>
+                    </button>
+                    <img
+                      src={imageUrl}
+                      alt={`${selectedProduct.name} - Pose ${index + 1}`}
+                      loading={index === 0 ? "eager" : "lazy"}
+                    />
+
+                    <div
+                      className="product-magnifier-lens"
+                      style={{
+                        top: `${magnifierPosition.y}%`,
+                        left: `${magnifierPosition.x}%`,
+                        backgroundImage: `url("${imageUrl}")`,
+                        backgroundPosition: `${magnifierPosition.x}% ${magnifierPosition.y}%`,
+                      }}
+                    />
+                  </div>
                 ))}
               </div>
+
 
               {/* MIDDLE 20% — SIZES, COLOURS AND HIGHLIGHTS */}
               <div className="product-modal-options">
@@ -2405,6 +2624,7 @@ useEffect(() => {
 
                     <button
                       type="button"
+                      className="delivery-check-button"
                       onClick={() => {
                         if (!/^[1-9][0-9]{5}$/.test(deliveryPincode)) {
                           setDeliveryMessage("Please enter a valid 6-digit pincode.");
