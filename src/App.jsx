@@ -28,10 +28,10 @@ const fallbackProducts = [
     price: 499,
     oldPrice: 699,
     color: "Off-White",
-    image: "/images/caps/cap2.png",
+    image: "/images/caps/cap1.png",
     images: [
-      "/images/caps/cap2.png",
       "/images/caps/cap1.png",
+      "/images/caps/cap2.png",
       "/images/caps/cap3.png",
       "/images/caps/cap4.png",
       "/images/caps/cap5.png",
@@ -91,12 +91,12 @@ const fallbackProducts = [
     price: 749,
     oldPrice: 949,
     color: "Black",
-    image: "https://i.pinimg.com/1200x/86/0b/89/860b8906bc1223fa78ee59b0bb193c31.jpg",
+    image: "/images/shirts/s6.png",
     images: [
-      "https://i.pinimg.com/1200x/86/0b/89/860b8906bc1223fa78ee59b0bb193c31.jpg",
-      "https://i.pinimg.com/1200x/0d/45/81/0d458175f9d2a4888107e1f4364c7fcc.jpg",
-      "https://i.pinimg.com/1200x/45/ed/94/45ed94fff4cdd537231882420037127b.jpg",
-      "https://i.pinimg.com/1200x/39/bd/36/39bd36f5aa9908ca584cd33f894f7455.jpg",
+      "/images/shirts/s6.png",
+      "/images/shirts/s7.png",
+      "/images/shirts/s8.png",
+      "/images/pants/p2.png",
     ], 
     badge: "",
   },
@@ -227,12 +227,13 @@ const fallbackProducts = [
     price: 1399,
     oldPrice: 1699,
     color: "Stone Black",
-    image: "https://static.zara.net/assets/public/a45b/e8f5/136c4d11b6ee/bd0c7b7c1d46/03046190800-p/03046190800-p.jpg?ts=1790090678200&w=1280",
+    image: "/images/pants/p1.png",
     images: [
-      "https://static.zara.net/assets/public/a45b/e8f5/136c4d11b6ee/bd0c7b7c1d46/03046190800-p/03046190800-p.jpg?ts=1790090678200&w=1280",
-      "https://static.zara.net/assets/public/2ed3/5d18/f2bc4e1f94f9/d83ac7cfdc5c/03046190800-a5/03046190800-a5.jpg?ts=1790090678692&w=938",
-      "https://static.zara.net/assets/public/a71b/ae8a/580b48a8af19/09ddf169195f/03046190800-a1/03046190800-a1.jpg?ts=1790090678328&w=1408",
-      "https://static.zara.net/assets/public/728b/e91f/041d46428358/74e7c0f7979e/03046190800-e4/03046190800-e4.jpg?ts=1789988391214&w=1430",
+      "/images/pants/p1.png",
+      "/images/pants/p2.png",
+      "/images/pants/p3.png",
+      "/images/pants/p4.png",
+      "/images/pants/p5.png",
     ], 
     badge: "",
   },
@@ -1114,7 +1115,7 @@ function StoreApp() {
         <header className="header">
           <a className="wordmark" href="#home" aria-label="FASHONE home">
             <img
-              src="/images/fashone-logo-transparent.png"
+              src="/images/icon-logo.png"
               alt="FASHONE"
               className="wordmark-image"
             />
@@ -1194,6 +1195,9 @@ function StoreApp() {
 
           <div className="announcement">
             NEW SEASON, NEW ESSENTIALS — FREE SHIPPING ON ORDERS ABOVE ₹1,999
+            <span className="announcement-location">
+              Shop in: India
+            </span>
           </div>
 
           <section className="intro-strip">
@@ -1504,6 +1508,38 @@ function StoreApp() {
             </form>
           </section>
         </main>
+
+
+        {/* FASHONE EDITORIAL BANNERS */}
+        <section className="fashone-editorial-banners">
+          <div className="fashone-editorial-banner">
+            <img src="https://i.pinimg.com/736x/1f/6d/e1/1f6de1c7a333537301a7ac53c4db18a7.jpg" alt="FASHONE Collection" />
+            <div className="editorial-content">
+              <p>THE NEW COLLECTION</p>
+              <h2>TIMELESS STYLE</h2>
+              <a href="#collection">EXPLORE NOW</a>
+            </div>
+          </div>
+
+          <div className="fashone-editorial-banner">
+            <img src="https://i.pinimg.com/1200x/08/13/c7/0813c7ae6e2536e10c2778ff3042e437.jpg" alt="FASHONE Essentials" />
+            <div className="editorial-content">
+              <p>MADE TO STAND OUT</p>
+              <h2>THE ESSENTIALS</h2>
+              <a href="#collection">SHOP NOW</a>
+            </div>
+          </div>
+
+          <div className="fashone-editorial-banner">
+            <img src="https://i.pinimg.com/1200x/8a/d9/d2/8ad9d2f633b4f641fca90bad260e83bb.jpg" alt="FASHONE Fashion" />
+            <div className="editorial-content">
+              <p>REFINED EVERYDAY WEAR</p>
+              <h2>OWN YOUR STYLE</h2>
+              <a href="#collection">DISCOVER MORE</a>
+            </div>
+          </div>
+        </section>
+
 
         <footer className="footer">
           <a className="wordmark footer-logo" href="/#home">
