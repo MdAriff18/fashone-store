@@ -1154,7 +1154,7 @@ function StoreApp() {
 
         <main>
           <section className="hero" id="home">
-            <div className="hero-image-animated">
+            <div className="hero-image-static">
               <picture>
                 <source
                   media="(max-width: 700px)"
@@ -1162,7 +1162,7 @@ function StoreApp() {
                 />
                 <img
                   className="hero-image"
-                  src="/images/hero-image.png"
+                  src="/images/hero-banner.png"
                   alt="FASHONE premium men's fashion"
                 />
               </picture>
@@ -1210,7 +1210,7 @@ function StoreApp() {
             <div className="section-heading">
               <div>
                 <p className="eyebrow">THE FASHONE EDIT</p>
-                <h2>MEN'S COLLECTION</h2>
+                <h2>MEN'S <span>COLLECTION</span></h2>
                 <p className="muted">
                   Considered essentials for your everyday wardrobe.
                 </p>
@@ -1972,6 +1972,7 @@ function StoreApp() {
                           <span className="related-product-price">
                             {money(product.price)}
                           </span>
+                          
                         </button>
                       ))}
                   </div>

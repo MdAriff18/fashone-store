@@ -10284,7 +10284,7 @@ body:has(.product-modal-backdrop) {
   .brand-banner {
     background-image:
       linear-gradient(rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.58)),
-      url("https://i.pinimg.com/1200x/e5/de/e0/e5dee07399cece6e23146ad9af1554f5.jpg") !important;
+      url("https://i.pinimg.com/1200x/4a/30/d8/4a30d883132e621f770c7f698376599e.jpg") !important;
 
     background-size: cover !important;
     background-position: center !important;
@@ -10305,7 +10305,7 @@ body:has(.product-modal-backdrop) {
   .newsletter {
     background-image:
       linear-gradient(rgba(0, 0, 0, 0.52), rgba(0, 0, 0, 0.62)),
-      url("https://i.pinimg.com/1200x/04/2c/07/042c07d8d737cd0485b6d841ff0ea72d.jpg") !important;
+      url("https://i.pinimg.com/1200x/91/df/68/91df688e55f4311bfa896ca4be8d5f68.jpg") !important;
 
     background-size: cover !important;
     background-position: center !important;
@@ -10326,5 +10326,399 @@ body:has(.product-modal-backdrop) {
   .brand-banner *,
   .newsletter * {
     color: #F2EDE4 !important;
+  }
+}
+@media (min-width: 769px) {
+  .brand-banner {
+    margin-bottom: 10px !important;
+  }
+}
+/* DESKTOP - REDUCE INTRO STRIP HEIGHT */
+@media (min-width: 769px) {
+  .intro-strip {
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+    min-height: auto !important;
+  }
+
+  .intro-strip p {
+    margin-top: 4px !important;
+    margin-bottom: 4px !important;
+    line-height: 1.2 !important;
+  }
+}
+/* DESKTOP - EDITORIAL BANNERS SPACING */
+@media (min-width: 769px) {
+  .fashone-editorial-banners {
+    gap: 12px !important;
+    padding-top: 20px !important;
+    padding-bottom: 20px !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .fashone-editorial-banner {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+}
+/* DESKTOP - REMOVE OUTER SIDE GAPS */
+@media (min-width: 769px) {
+  .fashone-editorial-banners {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}
+@media (min-width: 769px) {
+  .fashone-editorial-banners {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+}
+@media (min-width: 769px) {
+  .brand-banner,
+  .newsletter {
+    margin-left: 10px !important;
+    margin-right: 10px !important;
+    box-sizing: border-box !important;
+  }
+}
+/* DESKTOP - KEEP HERO IMAGE BELOW NAVBARS */
+@media (min-width: 769px) {
+  .hero {
+    margin-top: 0 !important;
+    position: relative !important;
+    z-index: 1 !important;
+  }
+
+  .header {
+    position: relative !important;
+    top: auto !important;
+    z-index: 10 !important;
+    background: #090909 !important;
+  }
+}
+/* DESKTOP - TRANSPARENT NAVBAR OVER HERO */
+@media (min-width: 769px) {
+
+  .header {
+    position: absolute !important;
+    top: 35px !important;
+    left: 0 !important;
+    width: 100% !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    z-index: 100 !important;
+  }
+
+  .header * {
+    background-color: transparent;
+  }
+
+  .hero {
+    position: relative !important;
+    margin-top: 0 !important;
+  }
+}
+/* DESKTOP - STATIC HERO IMAGE */
+@media (min-width: 769px) {
+  .hero-image-static,
+  .hero-image-static .hero-image {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .hero-image-static:hover,
+  .hero-image-static:hover .hero-image {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+@media (min-width: 769px) {
+  .hero {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .hero-image-static {
+    height: 100% !important;
+    overflow: hidden !important;
+  }
+
+  .hero-image-static picture,
+  .hero-image-static .hero-image {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .hero-image-static .hero-image {
+    object-fit: cover !important;
+    object-position: center center !important;
+  }
+}
+/* FASHONE — DESKTOP HERO IMAGE */
+@media (min-width: 769px) {
+  .hero {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: 15 / 7;
+    overflow: hidden !important;
+    position: relative !important;
+  }
+
+  .hero-image-static {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow: hidden !important;
+    line-height: 0 !important;
+  }
+
+  .hero-image-static picture {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    line-height: 0 !important;
+  }
+
+  .hero-image-static .hero-image {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+  }
+}
+/* DESKTOP — FIND YOUR FIT HOVER */
+@media (min-width: 769px) {
+  .brand-banner .outline-light-button {
+    transition: all 0.3s ease !important;
+  }
+
+  .brand-banner .outline-light-button:hover {
+    background: #F2EDE4 !important;
+    color: #090909 !important;
+    border-color: #F2EDE4 !important;
+    -webkit-text-fill-color: #090909 !important;
+  }
+}
+/* DESKTOP — PRODUCT HOVER BUTTONS */
+@media (min-width: 769px) {
+  .product-card:hover .product-card-overlay button,
+  .product-card:hover .product-actions button {
+    background: #090909 !important;
+    color: #F2EDE4 !important;
+    border-color: #090909 !important;
+    -webkit-text-fill-color: #F2EDE4 !important;
+  }
+}
+/* DESKTOP — PRODUCT & BUTTON HOVER STATES */
+@media (min-width: 769px) {
+
+  /* Cursor on product */
+  .product-card:hover .product-card-overlay button,
+  .product-card:hover .product-actions button,
+  .product-card:hover button {
+    background: #F2EDE4 !important;
+    color: #090909 !important;
+    border-color: #F2EDE4 !important;
+    -webkit-text-fill-color: #090909 !important;
+    transition: all 0.25s ease !important;
+  }
+
+  /* Cursor directly on button */
+  .product-card:hover .product-card-overlay button:hover,
+  .product-card:hover .product-actions button:hover,
+  .product-card:hover button:hover {
+    background: #090909 !important;
+    color: #F2EDE4 !important;
+    border-color: #090909 !important;
+    -webkit-text-fill-color: #F2EDE4 !important;
+  }
+
+  .product-card:hover button:hover span {
+    color: #F2EDE4 !important;
+    -webkit-text-fill-color: #F2EDE4 !important;
+  }
+}
+/* DESKTOP — PRODUCT MODAL OFF-WHITE THEME */
+@media (min-width: 769px) {
+  .product-modal {
+    background: #F2EDE4 !important;
+  }
+
+  .product-modal-image-wrap,
+  .product-modal-options,
+  .product-modal-info {
+    background: #F2EDE4 !important;
+  }
+
+  .product-modal {
+    color: #090909 !important;
+  }
+}
+/* FASHONE — POLICY PAGES FULL OFF-WHITE BACKGROUND */
+@media (min-width: 769px) {
+  body:has(.policy-site) {
+    background: #F2EDE4 !important;
+  }
+
+  .policy-site {
+    width: 100% !important;
+    min-height: 100vh !important;
+    background: #F2EDE4 !important;
+  }
+
+  .policy-site .policy-main {
+    background: #F2EDE4 !important;
+  }
+}
+@media (min-width: 769px) {
+  .policy-site .policy-header .policy-header-logo {
+    top: 0 !important;
+    left: 0 !important;
+    margin-left: 25px !important;
+    transform: translateY(-6px) !important;
+  }
+
+  .policy-site .policy-header .policy-header-logo .wordmark-image {
+    width: 90px !important;
+    height: auto !important;
+  }
+}
+/* DESKTOP — POLICY CONTENT TOP SPACING */
+@media (min-width: 769px) {
+  .policy-site .policy-main {
+    padding-top: 55px !important;
+  }
+}
+/* FASHONE — HOMEPAGE SECTION HEADINGS TWO-COLOUR THEME */
+@media (min-width: 769px) {
+  .section-heading h2,
+  .story-heading h2,
+  .brand-banner h2,
+  .newsletter h2,
+  .fashone-editorial-banners h2 {
+    color: #111111 !important;
+  }
+
+  .section-heading h2 span,
+  .story-heading h2 span,
+  .brand-banner h2 span,
+  .newsletter h2 span,
+  .fashone-editorial-banners h2 span {
+    color: #888888 !important;
+  }
+}
+/* MEN'S COLLECTION — TWO-COLOUR HEADING */
+@media (min-width: 769px) {
+  .collection h2 {
+    color: #111111 !important;
+  }
+
+  .collection h2 span {
+    color: #888888 !important;
+  }
+}
+/* FASHONE — PRODUCT DETAILS HEADING FONT */
+@media (min-width: 769px) {
+  .product-modal h1,
+  .product-modal h2,
+  .product-modal h3 {
+    font-family: inherit !important;
+    letter-spacing: 1px !important;
+    text-transform: uppercase;
+  }
+}
+/* FASHONE — PRODUCT DETAILS SAME FONT AS ABOUT FASHONE */
+@media (min-width: 769px) {
+  .product-modal-info h2 {
+    font-family: var(--display) !important;
+    font-weight: 400 !important;
+    letter-spacing: 1.5px !important;
+    text-transform: uppercase !important;
+  }
+}
+/* FASHONE — YOU MAY ALSO LIKE FONT FIX */
+@media (min-width: 769px) {
+  .product-modal .related-products .related-products-heading h3 {
+    font-family: var(--display) !important;
+    font-weight: 400 !important;
+    font-size: 32px !important;
+    letter-spacing: 1.5px !important;
+    text-transform: uppercase !important;
+  }
+}
+/* FASHONE — SIZE GUIDE SAME FONT AS ABOUT FASHONE */
+@media (min-width: 769px) {
+  .size-chart-panel h3 {
+    font-family: var(--display) !important;
+    font-weight: 400 !important;
+    letter-spacing: 1.5px !important;
+    text-transform: uppercase !important;
+  }
+}
+/* SHOP THE COLLECTION — TRANSPARENT BACKGROUND */
+@media (min-width: 769px) {
+  .hero-copy a[href="#collection"] {
+    background: transparent !important;
+    background-color: transparent !important;
+  }
+}
+/* SHOP THE COLLECTION — HOVER EFFECT */
+@media (min-width: 769px) {
+  .hero-copy a[href="#collection"]:hover {
+    background: #F2EDE4 !important;
+    background-color: #F2EDE4 !important;
+    color: #090909 !important;
+    border-color: #F2EDE4 !important;
+    transition: all 0.3s ease !important;
+  }
+
+  .hero-copy a[href="#collection"]:hover * {
+    color: #090909 !important;
+  }
+}
+/* FASHONE — PRODUCT CARD NAMES FONT */
+@media (min-width: 769px) {
+  .product-info h3 {
+    font-family: var(--display) !important;
+    font-weight: 500 !important;
+    letter-spacing: 1.5px !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    text-transform: uppercase !important;
+  }
+}
+/* FASHONE — PRODUCT CARD BUTTON FONT */
+@media (min-width: 769px) {
+  .product-card .quick-add {
+    font-family: var(--display) !important;
+    font-weight: 500 !important;
+    font-size: 13px !important;
+    letter-spacing: 1.2px !important;
+    -webkit-text-stroke: 0 !important;
+    text-transform: uppercase !important;
+  }
+}
+/* FASHONE — RELATED PRODUCT NAMES FONT */
+@media (min-width: 769px) {
+  .related-products .related-product-name {
+    font-family: var(--display) !important;
+    font-weight: 500 !important;
+    font-size: 14px !important;
+    letter-spacing: 1.5px !important;
+    line-height: 1.4 !important;
+    text-transform: uppercase !important;
   }
 }
