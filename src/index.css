@@ -11620,3 +11620,226 @@ body:has(.product-modal-backdrop) {
     display: block !important;
   }
 }
+
+/* RECENTLY VIEWED — DESKTOP ONLY */
+@media (min-width: 769px) {
+  .recently-viewed-section {
+    margin-top: 110px;
+    padding-top: 55px;
+    border-top: 1px solid rgba(9, 9, 9, 0.16);
+  }
+
+  .recently-viewed-heading {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    margin-left: 0;
+    margin-right: auto;
+  }
+
+  .recently-viewed-heading .eyebrow {
+    font-family: var(--display);
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #666666;
+    margin-bottom: 12px;
+  }
+
+  .recently-viewed-heading h2 {
+    font-family: var(--display);
+    font-size: clamp(30px, 3vw, 46px);
+    font-weight: 600;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    color: #090909;
+    margin: 0;
+    text-align: left;
+    width: 100%;
+  }
+
+  .recently-viewed-heading h2 span {
+    color: #777777;
+  }
+
+  .recently-viewed-section .product-grid {
+    margin-top: 0;
+  }
+}
+
+/* FASHONE PRODUCT COMPARISON — DESKTOP */
+@media (min-width: 769px) {
+  .compare-toggle-button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 11px 14px;
+    border: 1px solid #090909;
+    background: transparent;
+    color: #090909;
+    font-family: var(--display);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.3px;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  .compare-toggle-button:hover,
+  .compare-toggle-button.is-selected {
+    background: #090909;
+    color: #F2EDE4;
+  }
+
+  .product-comparison-section {
+    margin-top: 90px;
+    padding: 45px 0;
+    border-top: 1px solid rgba(9, 9, 9, 0.18);
+  }
+
+  .comparison-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 30px;
+  }
+
+  .comparison-heading .eyebrow {
+    font-family: var(--display);
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #666;
+    margin-bottom: 10px;
+  }
+
+  .comparison-heading h2 {
+    font-family: var(--display);
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 600;
+    letter-spacing: -1px;
+    color: #090909;
+    margin: 0;
+  }
+
+  .comparison-heading h2 span {
+    color: #777;
+  }
+
+  .comparison-count {
+    font-size: 12px;
+    color: #666;
+    margin-top: 10px;
+  }
+
+  .comparison-clear-button {
+    background: transparent;
+    border: 1px solid #090909;
+    padding: 11px 18px;
+    color: #090909;
+    font-family: var(--display);
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+  }
+
+  .comparison-clear-button:hover {
+    background: #090909;
+    color: #F2EDE4;
+  }
+
+  .comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .comparison-card {
+    position: relative;
+    padding: 20px;
+    border: 1px solid rgba(9, 9, 9, 0.15);
+    background: #F2EDE4;
+  }
+
+  .comparison-remove {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 30px;
+    height: 30px;
+    border: 1px solid #090909;
+    border-radius: 50%;
+    background: #F2EDE4;
+    color: #090909;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 1;
+  }
+
+  .comparison-image {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 18px;
+  }
+
+  .comparison-card h3 {
+    font-family: var(--display);
+    font-size: 17px;
+    font-weight: 600;
+    color: #090909;
+    margin: 0 0 8px;
+  }
+
+  .comparison-price {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 22px;
+    color: #090909;
+  }
+
+  .comparison-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 13px 0;
+    border-top: 1px solid rgba(9, 9, 9, 0.13);
+  }
+
+  .comparison-detail span {
+    font-family: var(--display);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #777;
+  }
+
+  .comparison-detail strong {
+    font-size: 13px;
+    font-weight: 500;
+    color: #090909;
+  }
+
+  .comparison-view-button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 13px;
+    border: 1px solid #090909;
+    background: #090909;
+    color: #F2EDE4;
+    font-family: var(--display);
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+  }
+
+  .comparison-view-button:hover {
+    background: transparent;
+    color: #090909;
+  }
+
+  .comparison-message {
+    margin: 0 0 18px;
+    color: #8A2525;
+    font-size: 13px;
+  }
+}

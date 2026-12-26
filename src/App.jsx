@@ -588,7 +588,18 @@ function BrandIntro() {
 }
 
 function StoreApp() {
+  const [compareProducts, setCompareProducts] = useState([]);
+  const [comparisonMessage, setComparisonMessage] = useState("");
   const [products, setProducts] = useState(fallbackProducts);
+
+  const [recentlyViewed, setRecentlyViewed] = useState(() => {
+  try {
+    return JSON.parse(localStorage.getItem("fashone-recently-viewed")) || [];
+  } catch {
+    return [];
+  }
+  });
+
   const [showIntro, setShowIntro] = useState(true);
   const [category, setCategory] = useState("All");
   const [search, setSearch] = useState("");
@@ -658,7 +669,6 @@ function StoreApp() {
           const backendProduct = data.products.find(
             (product) => Number(product.id) === Number(localProduct.id)
           );
-
           return {
             ...localProduct,
 
@@ -711,6 +721,33 @@ function StoreApp() {
       window.removeEventListener("focus", refreshOnFocus);
     };
   }, []);
+
+  function toggleCompare(product) {
+  const productId = Number(product.id);
+
+  if (compareProducts.includes(productId)) {
+    setCompareProducts((current) =>
+      current.filter((id) => id !== productId)
+    );
+    setComparisonMessage("");
+    return;
+  }
+
+  if (compareProducts.length >= 2) {
+    setComparisonMessage("You can compare up to 2 products only.");
+    return;
+  }
+
+  setCompareProducts((current) => [...current, productId]);
+  setComparisonMessage("");
+}
+
+const comparisonItems = compareProducts
+  .map((id) =>
+    products.find((product) => Number(product.id) === Number(id))
+  )
+  .filter(Boolean);
+  
 
   useEffect(() => {
   localStorage.setItem(
@@ -1031,7 +1068,25 @@ function clearProductFilters() {
     };
   }, []);
 
+useEffect(() => {
+  localStorage.setItem(
+    "fashone-recently-viewed",
+    JSON.stringify(recentlyViewed)
+  );
+}, [recentlyViewed]);
+
+const recentlyViewedProducts = recentlyViewed
+  .map((id) =>
+    products.find((product) => Number(product.id) === Number(id))
+  )
+  .filter(Boolean);
+
   function openProduct(product) {
+    setRecentlyViewed((current) => [
+      Number(product.id),
+      ...current.filter((id) => id !== Number(product.id)),
+    ].slice(0, 8));
+
     setSelectedProduct(product);
     setSelectedSize("M");
     setSizeChartOpen(false);
@@ -1545,9 +1600,14 @@ function clearProductFilters() {
                       aria-label={`View ${product.name} details`}
                     />
 
-                    {product.badge && (
+                    {Number(product.stockQuantity ?? 0) > 0 &&
+                    Number(product.stockQuantity ?? 0) <= 3 ? (
+                      <span className="product-badge">
+                        ONLY {Number(product.stockQuantity)} LEFT
+                      </span>
+                    ) : product.badge ? (
                       <span className="product-badge">{product.badge}</span>
-                    )}
+                    ) : null}
 
                     <button
                       type="button"
@@ -1611,6 +1671,93 @@ function clearProductFilters() {
                 </article>
               ))}
             </div>
+            
+            {comparisonItems.length > 0 && (
+              <div className="product-comparison-section">
+                <div className="comparison-heading">
+                  <div>
+                    <p className="eyebrow">MAKE THE RIGHT CHOICE</p>
+                    <h2>
+                      PRODUCT <span>COMPARISON</span>
+                    </h2>
+                    <p className="comparison-count">
+                      {comparisonItems.length} of 2 products selected
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    className="comparison-clear-button"
+                    onClick={() => {
+                      setCompareProducts([]);
+                      setComparisonMessage("");
+                    }}
+                  >
+                    CLEAR ALL ×
+                  </button>
+                </div>
+
+                {comparisonMessage && (
+                  <p className="comparison-message">{comparisonMessage}</p>
+                )}
+
+                <div className="comparison-grid">
+                  {comparisonItems.map((product) => (
+                    <div className="comparison-card" key={product.id}>
+                      <button
+                        type="button"
+                        className="comparison-remove"
+                        onClick={() => toggleCompare(product)}
+                        aria-label={`Remove ${product.name} from comparison`}
+                      >
+                        ×
+                      </button>
+
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        className="comparison-image"
+                      />
+
+                      <h3>{product.name}</h3>
+
+                      <p className="comparison-price">
+                        {money(product.price)}
+                      </p>
+
+                      <div className="comparison-detail">
+                        <span>COLOR</span>
+                        <strong>{product.color || "Not specified"}</strong>
+                      </div>
+
+                      <div className="comparison-detail">
+                        <span>AVAILABLE SIZES</span>
+                        <strong>
+                          {(product.availableSizes || product.sizes || availableSizes).join(", ")}
+                        </strong>
+                      </div>
+
+                      <div className="comparison-detail">
+                        <span>STOCK STATUS</span>
+                        <strong>
+                          {Number(product.stockQuantity ?? 0) > 0
+                            ? "IN STOCK"
+                            : "SOLD OUT"}
+                        </strong>
+                      </div>
+
+                      <button
+                        type="button"
+                        className="comparison-view-button"
+                        onClick={() => openProduct(product)}
+                      >
+                        VIEW PRODUCT ↗
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {filteredProducts.length === 0 && (
               <div className="empty-results">
@@ -1628,6 +1775,119 @@ function clearProductFilters() {
                 </button>
               </div>
             )}
+
+            {recentlyViewedProducts.length > 0 && (
+              <div className="recently-viewed-section">
+                <div className="section-heading recently-viewed-heading">
+                  <p className="eyebrow">YOUR BROWSING HISTORY</p>
+                  <h2>
+                    RECENTLY <span>VIEWED</span>
+                  </h2>
+                </div>
+
+                <div className="product-grid">
+                  {recentlyViewedProducts.map((product) => (
+                    <article className="product-card" key={product.id}>
+                      <div className="product-image-wrap">
+                        <img
+                          className="product-image"
+                          src={product.image}
+                          alt={product.name}
+                          loading="lazy"
+                          onMouseEnter={(event) => {
+                            if (product.images?.length > 1) {
+                              event.currentTarget.src = product.images[1];
+                            }
+                          }}
+                          onMouseLeave={(event) => {
+                            event.currentTarget.src = product.image;
+                          }}
+                          onClick={() => openProduct(product)}
+                          role="button"
+                          tabIndex={0}
+                          onKeyDown={(event) => {
+                            if (event.key === "Enter" || event.key === " ") {
+                              event.preventDefault();
+                              openProduct(product);
+                            }
+                          }}
+                          aria-label={`View ${product.name} details`}
+                        />
+
+                        {Number(product.stockQuantity ?? 0) > 0 &&
+                        Number(product.stockQuantity ?? 0) <= 3 ? (
+                          <span className="product-badge">
+                            ONLY {Number(product.stockQuantity)} LEFT
+                          </span>
+                        ) : product.badge ? (
+                          <span className="product-badge">{product.badge}</span>
+                        ) : null}
+
+                        <button
+                          type="button"
+                          className={`wishlist-heart ${
+                            wishlist.includes(Number(product.id)) ? "is-active" : ""
+                          }`}
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            toggleWishlist(product.id);
+                          }}
+                          aria-label={
+                            wishlist.includes(Number(product.id))
+                              ? "Remove from wishlist"
+                              : "Add to wishlist"
+                          }
+                          title={
+                            wishlist.includes(Number(product.id))
+                              ? "Remove from wishlist"
+                              : "Add to wishlist"
+                          }
+                        >
+                          {wishlist.includes(Number(product.id)) ? "✦" : "✧"}
+                        </button>
+
+                        <button
+                          className="quick-add"
+                          disabled={Number(product.stockQuantity ?? 0) <= 0}
+                          onClick={() =>
+                            addToCart({ ...product, size: "M" })
+                          }
+                        >
+                          {Number(product.stockQuantity ?? 0) <= 0
+                            ? "SOLD OUT"
+                            : "ADD TO BAG"}
+                          {Number(product.stockQuantity ?? 0) > 0 && (
+                            <span>+</span>
+                          )}
+                        </button>
+                      </div>
+
+                      <div className="product-info">
+                        <div>
+                          <h3
+                            className="clickable-product-name"
+                            onClick={() => openProduct(product)}
+                          >
+                            {product.name}
+                          </h3>
+                          <p className="product-color">{product.color}</p>
+                        </div>
+
+                        <div className="price-wrap">
+                          <span className="price">{money(product.price)}</span>
+                          {Number(product.oldPrice) > Number(product.price) && (
+                            <span className="old-price">
+                              {money(product.oldPrice)}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            )}
+
           </section>
 
           <section className="our-story section-wrap" id="story">
@@ -2543,6 +2803,21 @@ function clearProductFilters() {
                     ? `${Number(selectedProduct.stockQuantity)} available`
                     : "Currently out of stock"}
                 </div>
+
+                {/* ADD TO COMPARE */}
+                <button
+                  type="button"
+                  className={`compare-toggle-button modal-compare-button ${
+                    compareProducts.includes(Number(selectedProduct.id))
+                      ? "is-selected"
+                      : ""
+                  }`}
+                  onClick={() => toggleCompare(selectedProduct)}
+                >
+                  {compareProducts.includes(Number(selectedProduct.id))
+                    ? "✓ ADDED TO COMPARE"
+                    : "+ ADD TO COMPARE"}
+                </button>
 
                 {/* ADD TO BAG */}
                 <button
